@@ -429,7 +429,7 @@ const TYPES=[
  {id:"portfolio",label:"Portfolio / blog",keys:["portfolio","personal site","resume","blog","landing page","personal website"],cats:[["static","topic:static-site-generator"],["styling","topic:tailwindcss"],["deploy","topic:deployment"]]}
 ];
 const DEFAULT={id:"web",label:"General web app",cats:[["frontend","topic:react"],["backend","topic:api"],["auth","topic:authentication"],["database","topic:database"],["deploy","topic:deployment"]]};
-const kre=k=>new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\]/g,"\$&")+"([^a-z0-9]|$)");
+const kre=k=>new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z0-9]|$)");
 function detect(text){
  const t=text.toLowerCase();
  const hit=TYPES.map(ty=>({ty,h:ty.keys.filter(k=>kre(k).test(t)).length})).filter(x=>x.h).sort((a,b)=>b.h-a.h).slice(0,2).map(x=>x.ty);
