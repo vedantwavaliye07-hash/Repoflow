@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoFlow</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--mute:#8b949e;--accent:#58a6ff;--green:#3fb950;--gold:#e3b341}
+:root[data-theme=light]{--bg:#ffffff;--card:#f6f8fa;--line:#d0d7de;--text:#1f2328;--mute:#656d76;--accent:#0969da;--green:#1a7f37;--gold:#9a6700}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:background .25s,color .25s}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:14px 16px}
+nav>div:last-child{display:flex;align-items:center}
+.logo{font-weight:700;font-size:20px;cursor:pointer}.logo span{color:var(--accent)}
+nav button{background:none;border:0;color:var(--mute);font-size:14px;margin-left:16px;cursor:pointer}
+nav button:hover,nav button.on{color:var(--accent)}
+.hero{text-align:center;padding:44px 0 20px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px;line-height:1.15}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#58a6ff,#3fb950,#58a6ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.hero p{color:var(--mute);margin:0 0 24px}
+.search{display:flex;gap:8px;max-width:660px;margin:0 auto}
+.search input{flex:1;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px}
+.search input:focus{outline:2px solid var(--accent)}
+.search button{padding:0 22px;border:0;border-radius:10px;background:var(--accent);color:#04121f;font-weight:600;cursor:pointer;font-size:15px}
+:root[data-theme=light] .search button,:root[data-theme=light] .btn.pri{color:#fff}
+.search button:hover{filter:brightness(1.1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute);cursor:pointer;background:transparent}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:11px;color:var(--mute)}
+.hint{margin:14px 0 0;font-size:12px;color:var(--mute)}
+.det{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px;font-size:14px;color:var(--mute)}
+.tag{border:1px solid var(--green);color:var(--green);padding:1px 8px;border-radius:999px;font-size:11px;margin-left:auto}
+.tag.sample{border-color:var(--line);color:var(--mute)}
+.tag.big{margin:0;font-size:13px;padding:3px 12px}
+.mute{color:var(--mute);font-size:13px}
+.banner{margin-top:14px;background:rgba(227,179,65,.1);border:1px solid rgba(227,179,65,.45);color:var(--gold);border-radius:8px;padding:10px 12px;font-size:13px}
+.result-head{margin:18px 0 6px;font-size:14px;color:var(--mute)}
+.result-head b{color:var(--text)}
+#filters{font-size:13px;color:var(--mute)}
+#filters select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;margin-left:6px}
+.cat{margin-top:26px}
+.cat h2{font-size:16px;margin:0 0 12px}
+.cat h2 small{color:var(--mute);font-weight:400;font-size:12px;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{display:block;text-decoration:none;color:inherit;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;transition:.15s;cursor:pointer;animation:rise .35s ease both}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h3{margin:0 0 6px;font-size:14px;color:var(--accent);word-break:break-all;padding-right:62px}
+.card p{margin:0 0 12px;font-size:13px;color:var(--mute);line-height:1.45;min-height:38px}
+.meta{display:flex;gap:12px;font-size:12px;color:var(--mute);align-items:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px}
+.star{color:var(--gold)}
+.icon{position:absolute;top:10px;background:none;border:0;font-size:17px;cursor:pointer;color:var(--mute)}
+.icon:hover{color:var(--accent)}
+.save{right:10px}.copy{right:38px}.save.on{color:var(--gold)}
+.sk{height:104px;border-radius:12px;background:linear-gradient(90deg,var(--card) 25%,var(--line) 50%,var(--card) 75%);background-size:200% 100%;animation:shine 1.1s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+.collhead{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.collhead input{flex:1;min-width:160px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px}
+.btn{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:#04121f;border-color:var(--accent);font-weight:600}
+.sec{margin-top:54px}
+.sec>h2{text-align:center;font-size:24px;margin:0 0 22px}
+.steps,.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.step,.feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#04121f;margin-bottom:10px}
+:root[data-theme=light] .step b{color:#fff}
+.step h3,.feat h3{margin:0 0 6px;font-size:15px}
+.step p,.feat p{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
+.feat .ic{font-size:22px;margin-bottom:8px}
+footer{text-align:center;color:var(--mute);font-size:12px;margin-top:60px;border-top:1px solid var(--line);padding-top:20px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.hero{position:relative}
+.blobs{position:absolute;inset:-40px 0 0;pointer-events:none;overflow:hidden;z-index:0}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:drift 14s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:300px;height:300px;background:#58a6ff;left:8%;top:0}
+.blobs i:nth-child(2){width:260px;height:260px;background:#3fb950;right:8%;top:60px;animation-delay:-5s}
+.blobs i:nth-child(3){width:220px;height:220px;background:#a371f7;left:42%;top:140px;animation-delay:-9s}
+:root[data-theme=light] .blobs i{opacity:.22}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.15)}}
+.floaters span{position:absolute;padding:5px 12px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12px;color:var(--mute);animation:bob 5s ease-in-out infinite alternate;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@keyframes bob{to{transform:translateY(-14px)}}
+.hero>*:not(.blobs):not(.floaters){position:relative;z-index:1}
+.hero h1,.hero>p,.hero .search,.hero .chips{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero>p{animation-delay:.12s}.hero .search{animation-delay:.24s}.hero .chips{animation-delay:.36s}
+.hero h1 em{animation:flow 6s linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.chip{transition:.2s}.chip:hover{transform:translateY(-2px)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (max-width:760px){.floaters{display:none}}
+#toast{z-index:200}
+.rfmsg{max-width:92%;padding:12px 14px;border-radius:13px;font-size:14px;line-height:1.55;white-space:pre-wrap}.rfmsg.bot{align-self:flex-start;border:1px solid var(--line);background:var(--bg)}.rfmsg.user{align-self:flex-end;background:var(--accent);color:#081421}
+@media(max-width:560px){nav button{margin-left:8px;font-size:12px}.search{flex-direction:column}.search button{padding:13px}}
+.sp-by{margin:34px 0 0;font-size:13px;color:var(--mute);letter-spacing:.04em;animation:up .8s cubic-bezier(.2,.7,.2,1) 2.4s both}
+.sp-by b{color:var(--text);font-weight:600;background:linear-gradient(90deg,#58a6ff,#3fb950);-webkit-background-clip:text;background-clip:text;color:transparent}
+body:not([data-screen=app]){overflow:hidden}
+body:not([data-screen=app]) .wrap{display:none}
+#splash,#login{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow-y:auto;background:radial-gradient(620px 420px at 50% 38%,rgba(88,166,255,.2),transparent 70%),radial-gradient(520px 380px at 80% 90%,rgba(63,185,80,.12),transparent 70%),var(--bg);animation:fadeIn .5s ease both}
+body[data-screen=splash] #splash{display:flex}
+body[data-screen=login] #login{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.logo-big{width:160px;height:160px;overflow:visible;margin-bottom:18px}
+.logo-big .ln{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:140;animation:draw .9s ease both}
+.logo-big .l1{animation-delay:.55s}.logo-big .l2{animation-delay:1s}
+@keyframes draw{from{stroke-dashoffset:140}}
+.logo-big .nd{fill:var(--bg);stroke:var(--accent);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
+.logo-big .n1{animation-delay:.2s}.logo-big .n2{animation-delay:.6s}.logo-big .n3{animation-delay:1.1s}
+@keyframes pop{from{transform:scale(0)}}
+.logo-big .ring{fill:none;stroke:var(--accent);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ripple 2.4s ease-out 1.9s infinite}
+@keyframes ripple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}
+.sp-t1,.sp-t2,.sp-t3,.sp-btn{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.sp-t1{margin:0;color:var(--mute);font-size:18px;letter-spacing:.08em;text-transform:uppercase;animation-delay:1.3s}
+.sp-t2{margin:6px 0 10px;font-size:clamp(42px,9vw,64px);animation-delay:1.5s}
+.sp-t2 span{color:var(--accent)}
+.sp-t3{margin:0 0 28px;color:var(--mute);max-width:340px;animation-delay:1.7s}
+.sp-btn{padding:14px 30px;border:0;border-radius:12px;background:var(--accent);color:#04121f;font-weight:700;font-size:16px;cursor:pointer;animation-delay:2s}
+:root[data-theme=light] .sp-btn{color:#fff}
+.sp-btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.lcard{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.3);animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.lbrand{font-weight:700;font-size:18px;margin-bottom:14px}.lbrand span{color:var(--accent)}
+.lcard h2{margin:0 0 4px;font-size:22px}
+.lsub{margin:0 0 18px;color:var(--mute);font-size:14px}
+.lbtn{display:block;width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px;font-weight:600;cursor:pointer}
+.lbtn:hover{border-color:var(--accent)}
+.lbtn.pri{background:var(--accent);border-color:var(--accent);color:#04121f;margin-top:4px}
+:root[data-theme=light] .lbtn.pri{color:#fff}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:16px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.lcard label{display:block;font-size:13px;color:var(--mute);margin-bottom:12px}
+.lcard input{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
+.lcard input:focus{outline:2px solid var(--accent)}
+.lnk{display:block;width:100%;background:none;border:0;color:var(--accent);font-size:14px;cursor:pointer;margin-top:14px;padding:6px}
+.lnk.sm{color:var(--mute);font-size:12px;margin-top:2px}
+.lnote{margin:10px 0 0;font-size:12px;color:var(--gold);text-align:center}
+/* RepoFlow blue theme authentication */
+#login{background:radial-gradient(600px 420px at 20% 25%,rgba(88,166,255,.22),transparent 70%),radial-gradient(520px 400px at 85% 75%,rgba(9,105,218,.14),transparent 70%),var(--bg)}
+.lcard{border-color:rgba(88,166,255,.38);box-shadow:0 18px 55px rgba(88,166,255,.12),0 0 35px rgba(9,105,218,.08)}
+.lbrand{color:var(--text)}
+.lbrand span{color:var(--accent)}
+.lcard h2{color:var(--text)}
+.lbtn.pri{background:var(--accent);border-color:var(--accent);color:#04121f}
+.lcard input:focus{outline:2px solid var(--accent)}
+.lbtn:hover{border-color:var(--accent)}
+.lnk{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-screen="splash">
+
+<div id="splash">
+  <svg class="logo-big" viewBox="0 0 122 122" fill="none" aria-label="RepoFlow logo" role="img">
+    <path class="ln l1" d="M30 36 L30 84"/>
+    <path class="ln l2" d="M38 90 C70 86 92 80 92 58"/>
+    <circle class="ring" cx="30" cy="28" r="10"/><circle class="ring" cx="30" cy="92" r="10"/><circle class="ring" cx="92" cy="50" r="10"/>
+    <circle class="nd n1" cx="30" cy="28" r="10"/>
+    <circle class="nd n2" cx="30" cy="92" r="10"/>
+    <circle class="nd n3" cx="92" cy="50" r="10"/>
+    <circle r="3.5" style="fill:var(--green);opacity:0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.6s" begin="1.9s" repeatCount="indefinite"/>
+      <animateMotion dur="2.6s" begin="1.9s" repeatCount="indefinite" path="M92 50 C92 80 70 86 30 92 L30 28"/>
+    </circle>
+  </svg>
+  <p class="sp-t1">Welcome to</p>
+  <h1 class="sp-t2">Repo<span>Flow</span></h1>
+  <p class="sp-t3">Find the building blocks for your next project.</p>
+  <button class="sp-btn" id="start" type="button">Get started →</button>
+  <p class="sp-by">Founder · <b>Vedant</b></p>
+</div>
+
+<div id="login">
+  <div class="lcard">
+    <div class="lbrand" style="display:flex;align-items:center;gap:9px;margin-bottom:16px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="RepoFlow logo"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-11 6"/></svg><span>Repo</span><span style="color:var(--accent);margin-left:-8px">Flow</span></div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p class="lsub" id="authSubtitle">Sign in to save your collections across devices.</p>
+    <form id="loginForm">
+      <label>Email<input type="email" id="em" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Password<input type="password" id="pw" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required></label>
+      <button class="lnk sm" type="button" id="showPw" style="margin:0 0 10px;text-align:right">Show password</button>
+      <button class="lbtn pri" type="submit" id="authSubmit">Sign in</button>
+    </form>
+    <button class="lnk" id="forgot" type="button">Forgot password?</button>
+    <p id="attemptStatus" class="lsub" style="display:none;margin:10px 0;color:var(--accent);font-size:13px"></p>
+    <p class="lsub" style="text-align:center;margin:10px 0 0" id="switchPrompt">New to RepoFlow?</p>
+    <button class="lnk" id="switchAuth" type="button" style="margin-top:4px">Create account</button>
+    <p class="lnote">Powered by Firebase Authentication.</p>
+    <button class="lnk sm" id="guest" type="button">Continue as guest →</button>
+    <button class="lnk sm" id="backSplash" type="button">← Back</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav>
+    <div class="logo" id="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px;color:var(--accent)" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-11 6"/></svg>Repo<span>Flow</span></div>
+    <div>
+      <button data-v="explore" id="navExplore" class="on">Explore</button>
+      <button data-v="chat" id="navChat">AI Guide</button>
+      <button data-v="saved" id="navSaved">Saved (<span id="cnt">0</span>)</button>
+      <button id="navLogin" class="login-nav" type="button" style="color:var(--accent);border:1px solid var(--accent);border-radius:9px;padding:7px 11px;margin-left:10px">Login</button>
+      <button id="theme" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="floaters" aria-hidden="true">
+      <span style="left:2%;top:40px">⚛ React</span>
+      <span style="right:3%;top:70px;animation-delay:-2s">🔐 Auth</span>
+      <span style="left:5%;top:220px;animation-delay:-3s">🗄 Database</span>
+      <span style="right:4%;top:240px;animation-delay:-1s">🤖 AI</span>
+      <span style="left:14%;top:300px;animation-delay:-4s">🔌 API</span>
+      <span style="right:13%;top:310px;animation-delay:-2.5s">🚀 Deploy</span>
+    </div>
+    <h1>Find the building blocks for <em>your next project</em></h1>
+    <p>Describe what you want to build. RepoFlow works out what you need and finds the repos.</p>
+    <form class="search" id="form">
+      <input id="q" aria-label="Project idea" placeholder="Try: a game, a shop, a mobile app, an AI chatbot…" autocomplete="off">
+      <button type="submit">Find repos</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <p class="hint">Press <kbd>/</kbd> to search</p>
+  </section>
+
+
+<section id="chatpanel" style="display:none;max-width:760px;margin:28px auto 50px">
+<div style="text-align:center;margin-bottom:20px"><h1 style="font-size:clamp(25px,5vw,36px);margin:0 0 8px">Project <em style="font-style:normal;color:var(--accent)">AI Guide</em></h1><p style="color:var(--mute);margin:0">Describe your app. Get a plan first, then find the repositories you need.</p></div>
+<div id="chatmsgs" style="min-height:280px;max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:12px"><div class="rfmsg bot">Hi! What app or project do you want to build? Tell me your idea in simple words. I’ll help outline the main parts and what to build first, then you can go to Explore to search repositories.</div></div>
+<form id="chatform" class="search" style="margin-top:12px"><input id="chatinput" placeholder="e.g. I want to build a food delivery app…" autocomplete="off"><button type="submit">Send</button></form>
+<div style="display:flex;justify-content:center;margin-top:14px"><button class="btn pri" id="toSearch" type="button">Go to Explore & search repos →</button></div>
+<p class="mute" style="text-align:center;margin-top:10px">Guide prototype: responses use project templates; connected AI is not enabled yet.</p></section>
+
+  <div id="detected"></div>
+  <div id="banner"></div>
+  <div class="result-head" id="head"></div>
+  <div id="filters"></div>
+  <div id="out"></div>
+
+  <div id="landing">
+    <section class="sec">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Describe your idea</h3><p>Type what you want to build, or tap one of the examples.</p></div>
+        <div class="step"><b>2</b><h3>We break it into blocks</h3><p>RepoFlow works out what you need: frontend, backend, auth, database, deployment and more.</p></div>
+        <div class="step"><b>3</b><h3>Pick your repos</h3><p>Open them on GitHub, copy the clone command, or save them into a collection.</p></div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>Built for builders</h2>
+      <div class="feats">
+        <div class="feat"><div class="ic">🧭</div><h3>Idea analyzer</h3><p>Understands what kind of project you are building and picks the categories you need.</p></div>
+        <div class="feat"><div class="ic">⚡</div><h3>Live GitHub search</h3><p>Top repos for each category, fetched from GitHub's public API and sorted by stars.</p></div>
+        <div class="feat"><div class="ic">📚</div><h3>Collections</h3><p>Save repos, name your list and share it with a single link.</p></div>
+        <div class="feat"><div class="ic">📋</div><h3>One-click clone</h3><p>Copy the git clone command straight from any repo card.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>RepoFlow · founded by Vedant · built for developers · repo data comes from GitHub's public API</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n==null?"":n>=10000?Math.round(n/1000)+"k":n>=1000?(n/1000).toFixed(1).replace(".0","")+"k":String(n);
+const month=d=>{try{return "Updated "+new Date(d).toLocaleDateString("en",{month:"short",year:"numeric"})}catch(e){return ""}};
+const LC={TypeScript:"#3178c6",Python:"#3572a5",JavaScript:"#f1e05a",Go:"#00add8",Dart:"#00b4ab","C#":"#178600",PHP:"#4f5d95",Rust:"#dea584","C++":"#f34b7d",Java:"#b07219",Swift:"#f05138",Kotlin:"#a97bff"};
+const REPO_RE=/^[\w.-]+\/[\w.-]+$/;
+
+/* ---------- Catalog: categories with sample fallback picks ---------- */
+const f=(n,d,l,s)=>({n,d,l,s,sample:true});
+const CATS={
+ frontend:{t:"Frontend",s:"UI and user experience",fb:[f("vercel/next.js","The React framework for production apps.","JavaScript",130000),f("shadcn-ui/ui","Beautifully designed, copy-paste components.","TypeScript",85000),f("tailwindlabs/tailwindcss","Utility-first CSS framework.","JavaScript",85000)]},
+ backend:{t:"Backend / API",s:"Servers and request handling",fb:[f("fastapi/fastapi","Fast, modern Python web framework for APIs.","Python",80000),f("expressjs/express","Minimal, flexible Node.js web framework.","JavaScript",65000),f("nestjs/nest","Progressive Node.js framework for scalable servers.","TypeScript",70000)]},
+ ai:{t:"AI & LLM",s:"Models, orchestration, RAG",fb:[f("langchain-ai/langchain","Build LLM apps with composable components.","Python",100000),f("run-llama/llama_index","Data framework for RAG over your documents.","Python",40000),f("ollama/ollama","Run open LLMs locally with one command.","Go",110000)]},
+ auth:{t:"Authentication",s:"Sign-in and user sessions",fb:[f("nextauthjs/next-auth","Auth for Next.js with many providers.","TypeScript",25000),f("supabase/supabase","Postgres, auth and storage in one platform.","TypeScript",75000)]},
+ database:{t:"Database",s:"Store your data",fb:[f("prisma/prisma","Type-safe ORM for Node.js and TypeScript.","TypeScript",40000),f("chroma-core/chroma","Open-source vector database for AI apps.","Python",18000),f("drizzle-team/drizzle-orm","Lightweight TypeScript ORM.","TypeScript",25000)]},
+ payments:{t:"Payments",s:"Checkout and billing",fb:[f("stripe/stripe-node","Official Stripe library for Node.js.","JavaScript",4000),f("btcpayserver/btcpayserver","Self-hosted payment processor.","C#",7000)]},
+ deploy:{t:"Deployment",s:"Ship it to production",fb:[f("docker/compose","Define and run multi-container apps.","Go",35000),f("coollabsio/coolify","Self-hostable Heroku/Vercel alternative.","PHP",40000),f("vercel/vercel","Deploy sites instantly.","TypeScript",13000)]},
+ mobile:{t:"Mobile frameworks",s:"One codebase, two platforms",fb:[f("flutter/flutter","UI toolkit for apps on mobile, web and desktop.","Dart",165000),f("facebook/react-native","Build native apps using React.","JavaScript",120000),f("expo/expo","Make universal React apps faster.","TypeScript",35000)]},
+ state:{t:"State management",s:"Keep app data in sync",fb:[f("pmndrs/zustand","Small, fast state manager.","TypeScript",50000),f("rrousselGit/riverpod","Reactive state management for Flutter.","Dart",6000)]},
+ ecom:{t:"Commerce engine",s:"Products, carts, orders",fb:[f("medusajs/medusa","Open-source commerce platform.","TypeScript",25000),f("saleor/saleor","GraphQL-first commerce platform.","Python",22000),f("vendure-ecommerce/vendure","Headless commerce framework.","TypeScript",6000)]},
+ search:{t:"Search",s:"Find things fast",fb:[f("meilisearch/meilisearch","Lightning-fast search engine.","Rust",48000),f("typesense/typesense","Typo-tolerant search engine.","C++",20000)]},
+ game:{t:"Game engines",s:"The core of your game",fb:[f("godotengine/godot","Open-source 2D and 3D game engine.","C++",95000),f("phaserjs/phaser","HTML5 game framework.","JavaScript",37000),f("mrdoob/three.js","JavaScript 3D library.","JavaScript",100000)]},
+ physics:{t:"Physics",s:"Collisions and movement",fb:[f("dimforge/rapier","Fast 2D and 3D physics engine.","Rust",4000),f("liabru/matter-js","2D rigid body physics engine.","JavaScript",17000)]},
+ multi:{t:"Multiplayer / realtime",s:"Play and chat together",fb:[f("colyseus/colyseus","Multiplayer framework for Node.js.","TypeScript",6000),f("socketio/socket.io","Realtime bidirectional communication.","TypeScript",60000)]},
+ static:{t:"Site generators",s:"Start from something good",fb:[f("withastro/astro","Fast content-focused websites.","TypeScript",48000),f("gatsbyjs/gatsby","React-based site generator.","JavaScript",55000)]},
+ styling:{t:"Styling & animation",s:"Make it look great",fb:[f("tailwindlabs/tailwindcss","Utility-first CSS framework.","JavaScript",85000),f("framer/motion","Animation library for React.","TypeScript",25000)]},
+ assets:{t:"Game assets & tools",s:"Sprites, art, asset pipelines and tools",fb:[f("kenney/kenney-assets","Free game assets and starter resources.","—",0),f("godotengine/godot-demo-projects","Official Godot demo projects and examples.","GDScript",7000),f("OpenGameArt.org","Community-created open game art resources.","—",0)]},
+ audio:{t:"Audio & sound",s:"Sound effects, music and audio tools",fb:[f("godotengine/godot","Game engine with built-in audio tools.","C++",95000),f("pygame/pygame","Python game library with sound support.","Python",6000),f("jsfxr/jsfxr","Generate retro game sound effects.","JavaScript",2000)]}
+};
+
+/* ---------- Idea analyzer: keyword rules -> categories + GitHub queries ---------- */
+const TYPES=[
+ {id:"chatbot",label:"AI chatbot / LLM app",keys:["chatbot","chat bot","ai","llm","gpt","assistant","rag","agent","chatgpt","openai"],cats:[["frontend","topic:nextjs"],["backend","topic:fastapi"],["ai","topic:llm"],["auth","topic:authentication"],["database","topic:vector-database"],["deploy","topic:deployment"]]},
+ {id:"saas",label:"SaaS / web platform",keys:["saas","startup","subscription","dashboard","platform","crm","web app","webapp","website","web"],cats:[["frontend","topic:nextjs"],["backend","topic:nestjs"],["auth","topic:authentication"],["payments","topic:stripe"],["database","topic:orm"],["deploy","topic:deployment"]]},
+ {id:"mobile",label:"Mobile app",keys:["mobile","android","ios","app","flutter","react native","phone"],cats:[["mobile","topic:mobile-app"],["state","topic:state-management"],["backend","topic:backend-as-a-service"],["auth","topic:authentication"]]},
+ {id:"ecom",label:"E-commerce store",keys:["ecommerce","e-commerce","shop","store","cart","checkout","marketplace","selling"],cats:[["ecom","topic:ecommerce"],["frontend","topic:nextjs"],["payments","topic:payments"],["search","topic:search-engine"],["database","topic:orm"]]},
+ {id:"game",label:"Game",keys:["game","games","2d","3d","unity","godot","gaming","platformer","multiplayer"],cats:[["game","topic:game-engine"],["frontend","topic:game-development"],["backend","topic:backend"],["multi","topic:multiplayer"],["physics","topic:physics-engine"],["styling","topic:game-ui"],["assets","topic:game-assets"],["audio","topic:game-audio"]]},
+ {id:"portfolio",label:"Portfolio / blog",keys:["portfolio","personal site","resume","blog","landing page","personal website"],cats:[["static","topic:static-site-generator"],["styling","topic:tailwindcss"],["deploy","topic:deployment"]]}
+];
+const DEFAULT={id:"web",label:"General web app",cats:[["frontend","topic:react"],["backend","topic:api"],["auth","topic:authentication"],["database","topic:database"],["deploy","topic:deployment"]]};
+const kre=k=>new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z0-9]|$)");
+function detect(text){
+ const t=text.toLowerCase();
+ const hit=TYPES.map(ty=>({ty,h:ty.keys.filter(k=>kre(k).test(t)).length})).filter(x=>x.h).sort((a,b)=>b.h-a.h).slice(0,2).map(x=>x.ty);
+ return hit.length?{types:hit,note:""}:{types:[DEFAULT],note:"No specific type detected, so here are general web app building blocks."};
+}
+function mergeCats(types){
+ const ids=new Set(),out=[];
+ types.forEach(ty=>ty.cats.forEach(([id,q])=>{if(!ids.has(id)){ids.add(id);out.push([id,q])}}));
+ return out;
+}
+
+/* ---------- Live GitHub search (with cache + timeout) ---------- */
+const cache=new Map();
+async function liveCat(q){
+ if(cache.has(q))return cache.get(q);
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+ try{
+  const url="https://api.github.com/search/repositories?q="+encodeURIComponent(q+" stars:>300")+"&sort=stars&order=desc&per_page=4";
+  const r=await fetch(url,{headers:{Accept:"application/vnd.github+json"},signal:ctl.signal});
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json();
+  const items=(j.items||[]).map(i=>({n:i.full_name,d:i.description||"",s:i.stargazers_count,l:i.language||"—",u:i.pushed_at}));
+  cache.set(q,items);return items;
+ }finally{clearTimeout(to)}
+}
+
+/* ---------- State ---------- */
+let view="home",current=null,results=null,reqId=0,shared=null;
+const F={lang:"All"};
+const seen=new Map();
+const saved=new Map();
+let listName="My stack";
+try{
+ JSON.parse(localStorage.getItem("rf-saved")||"[]").forEach(x=>{if(x&&REPO_RE.test(x.n))saved.set(x.n,x)});
+ listName=localStorage.getItem("rf-listname")||listName;
+}catch(e){}
+function persist(){try{localStorage.setItem("rf-saved",JSON.stringify([...saved.values()]));localStorage.setItem("rf-listname",listName)}catch(e){}}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2000)}
+
+/* ---------- Rendering ---------- */
+function card(x){
+ const on=saved.has(x.n),col=LC[x.l]||"#8b949e";
+ return `<a class="card" href="https://github.com/${esc(x.n)}" target="_blank" rel="noopener">
+  <button class="icon copy" data-c="${esc(x.n)}" title="Copy clone command" aria-label="Copy clone command">⧉</button>
+  <button class="icon save ${on?"on":""}" data-n="${esc(x.n)}" title="Save" aria-label="Save">${on?"★":"☆"}</button>
+  <h3>${esc(x.n)}</h3><p>${esc(x.d)||"No description."}</p>
+  <div class="meta"><span><i class="dot" style="background:${col}"></i>${esc(x.l||"—")}</span>${x.s!=null?`<span class="star">★ ${fmt(x.s)}</span>`:""}${x.u?`<span>${esc(month(x.u))}</span>`:""}${x.sample?'<span class="tag sample">Sample</span>':x.u?'<span class="tag">Live</span>':""}</div></a>`;
+}
+function render(){
+ $("cnt").textContent=saved.size;
+ const nav=(view==="saved"||view==="shared")?"saved":view==="chat"?"chat":"explore";
+ document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===nav));
+ $("landing").style.display=view==="home"?"block":"none";
+ $("chatpanel").style.display=view==="chat"?"block":"none";
+ ["detected","banner","filters","head","out"].forEach(id=>$(id).style.display=nav==="chat"?"none":"");
+ $("hero").style.display=(nav==="saved"||nav==="chat")?"none":"block";
+ $("detected").innerHTML="";$("banner").innerHTML="";$("filters").innerHTML="";
+ if(view==="home"){$("head").textContent="";$("out").innerHTML="";return}
+ if(view==="saved")return renderSaved();
+ if(view==="shared")return renderShared();
+ renderResults();
+}
+function skeleton(msg){
+ $("head").textContent=msg;
+ $("out").innerHTML=`<div class="grid" style="margin-top:24px">${'<div class="sk"></div>'.repeat(6)}</div>`;
+}
+function renderResults(){
+ if(!results)return;
+ const {types,note,text}=current;
+ $("detected").innerHTML=`<div class="det">Detected: ${types.map(t=>`<span class="tag big">${esc(t.label)}</span>`).join("")}${note?`<span class="mute">${esc(note)}</span>`:""}</div>`;
+ const fb=results.filter(r=>!r.live).length;
+ if(fb)$("banner").innerHTML=`<div class="banner">${fb===results.length?"Live GitHub search wasn't reachable here, so these are curated sample picks.":fb+" of "+results.length+" categories are showing sample picks (GitHub rate limit or network)."} Open this file in your own browser for live results.</div>`;
+ const langs=[...new Set(results.flatMap(r=>r.items.map(x=>x.l)).filter(l=>l&&l!=="—"))].sort();
+ $("filters").innerHTML=`<label>Language <select id="lang"><option>All</option>${langs.map(l=>`<option ${F.lang===l?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
+ const cats=results.map(r=>({id:r.id,items:r.items.filter(x=>F.lang==="All"||x.l===F.lang)})).filter(r=>r.items.length);
+ const total=cats.reduce((a,c)=>a+c.items.length,0);
+ results.forEach(r=>r.items.forEach(x=>seen.set(x.n,x)));
+ $("head").innerHTML=`Showing <b>${total}</b> repos for <b>"${esc(text)}"</b> · ${cats.length} categories`;
+ $("out").innerHTML=total?cats.map(r=>`<section class="cat"><h2>${esc(CATS[r.id].t)}<small>${esc(CATS[r.id].s)}</small></h2><div class="grid">${r.items.map(card).join("")}</div></section>`).join(""):`<div class="empty">No repos match this language. Try "All".</div>`;
+}
+function renderSaved(){
+ $("head").innerHTML=`Your collection · <b>${saved.size}</b> repos`;
+ if(!saved.size){$("out").innerHTML=`<div class="empty">Nothing saved yet. Tap ☆ on any repo.</div>`;return}
+ $("out").innerHTML=`<div class="collhead"><input id="lname" value="${esc(listName)}" maxlength="40" aria-label="Collection name"><button class="btn pri" id="share" type="button">Share list</button><button class="btn" id="clear" type="button">Clear</button></div><div class="grid">${[...saved.values()].map(card).join("")}</div>`;
+}
+function renderShared(){
+ $("head").innerHTML=`Shared list: <b>${esc(shared.name)}</b> · ${shared.items.length} repos`;
+ $("out").innerHTML=`<div class="collhead"><button class="btn pri" id="saveall" type="button">Save all to my collection</button><button class="btn" id="back" type="button">Back to RepoFlow</button></div><div class="grid">${shared.items.map(card).join("")}</div>`;
+}
+
+/* ---------- Actions ---------- */
+async function analyze(text){
+ const id=++reqId;
+ view="results";F.lang="All";
+ const d=detect(text);
+ current={text,types:d.types,note:d.note};
+ const cats=mergeCats(d.types);
+ results=null;
+ $("hero").style.display="block";$("landing").style.display="none";
+ $("detected").innerHTML="";$("banner").innerHTML="";$("filters").innerHTML="";
+ skeleton("Analyzing your idea and searching GitHub…");
+ const res=await Promise.allSettled(cats.map(([,q])=>liveCat(q)));
+ if(id!==reqId)return;
+ results=cats.map(([cid],i)=>{
+  const ok=res[i].status==="fulfilled"&&res[i].value.length;
+  return {id:cid,live:!!ok,items:ok?res[i].value:CATS[cid].fb};
+ });
+ render();
+}
+function goHome(){
+ reqId++;view="home";results=null;current=null;shared=null;
+ try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ $("q").value="";render();window.scrollTo({top:0,behavior:"smooth"});
+}
+async function route(){
+ const m=location.hash.match(/^#list=([^&]*)&r=(.*)$/);
+ if(!m){if(view==="shared"){view="home";render()}return}
+ let name="Shared list",names=[];
+ try{
+  name=decodeURIComponent(m[1]).slice(0,40)||name;
+  names=m[2].split(",").map(decodeURIComponent).filter(n=>REPO_RE.test(n)).slice(0,40);
+ }catch(e){}
+ if(!names.length)return;
+ view="shared";shared={name,items:names.map(n=>({n,d:"",s:null,l:"—"}))};
+ render();
+ const mine=shared;
+ const det=await Promise.allSettled(names.slice(0,12).map(n=>fetch("https://api.github.com/repos/"+n,{headers:{Accept:"application/vnd.github+json"}}).then(r=>{if(!r.ok)throw 0;return r.json()})));
+ if(shared!==mine)return;
+ det.forEach((r,i)=>{if(r.status==="fulfilled"){const j=r.value;shared.items[i]={n:j.full_name,d:j.description||"",s:j.stargazers_count,l:j.language||"—",u:j.pushed_at}}});
+ render();
+}
+
+/* ---------- Events ---------- */
+$("chips").innerHTML=["AI chatbot","SaaS app","Mobile app","E-commerce store","2D game","Portfolio website"].map(k=>`<button class="chip" type="button" data-k="${k}">${k}</button>`).join("");
+$("chips").onclick=e=>{
+ const c=e.target.closest(".chip");if(!c)return;
+ const k=c.dataset.k;$("q").value="I want to build "+(/^[aeiou]/i.test(k)?"an ":"a ")+k.toLowerCase();
+ analyze($("q").value);
+};
+$("form").onsubmit=e=>{e.preventDefault();const v=$("q").value.trim();if(!v){toast("Type your project idea first");$("q").focus();return}analyze(v)};
+$("home").onclick=goHome;
+$("navExplore").onclick=()=>{if(results&&current){view="results";render()}else goHome()};
+$("navChat").onclick=()=>{view="chat";render();window.scrollTo({top:0,behavior:"smooth"})};
+function chatBubble(text,who){const d=document.createElement("div");d.className="rfmsg "+who;d.textContent=text;$("chatmsgs").appendChild(d);$("chatmsgs").scrollTop=$("chatmsgs").scrollHeight}
+$("chatform").onsubmit=e=>{e.preventDefault();const v=$("chatinput").value.trim();if(!v)return;$("chatinput").value="";chatBubble(v,"user");const low=v.toLowerCase();let parts="• Frontend / UI\n• Backend and APIs\n• Database\n• Authentication (if users log in)\n• Deployment";if(/game|gaming|2d|3d/.test(low))parts="• Core game engine / starter project\n• Game UI and controls\n• Physics and animation\n• Assets and sound\n• Backend / multiplayer only if needed";else if(/shop|ecommerce|e-commerce|store/.test(low))parts="• Product catalog and frontend\n• Cart and checkout\n• Backend / APIs\n• Database\n• Payments and authentication";else if(/food|delivery/.test(low))parts="• Customer app UI\n• Restaurant/admin dashboard\n• Backend and database\n• Maps / delivery tracking\n• Payments and authentication";setTimeout(()=>chatBubble("Here’s a sensible starting breakdown for your idea:\n\n"+parts+"\n\nStart with the core screens and data flow, then choose technologies. When you’re ready, use ‘Go to Explore & search repos’ to find GitHub repositories for your requirements.\n\nThis is a starter plan—tell me more about your features to refine it.","bot"),180)};
+$("toSearch").onclick=()=>{const msg=[...$("chatmsgs").querySelectorAll(".rfmsg.user")].map(x=>x.textContent).join(" ").trim();if(!msg){toast("Tell me your project idea in chat first");return}view="home";render();$("q").value=msg;analyze(msg);window.scrollTo({top:0,behavior:"smooth"})};
+
+$("navSaved").onclick=()=>{view="saved";render();window.scrollTo({top:0})};
+$("filters").onchange=e=>{if(e.target.id==="lang"){F.lang=e.target.value;renderResults()}};
+$("out").oninput=e=>{if(e.target.id==="lname"){listName=e.target.value.slice(0,40);persist()}};
+$("out").onclick=e=>{
+ const cp=e.target.closest(".copy");
+ if(cp){e.preventDefault();e.stopPropagation();
+  const cmd="git clone https://github.com/"+cp.dataset.c+".git";
+  (navigator.clipboard?navigator.clipboard.writeText(cmd):Promise.reject()).then(()=>toast("Clone command copied ✓"),()=>toast(cmd));return}
+ const sv=e.target.closest(".save");
+ if(sv){e.preventDefault();e.stopPropagation();
+  const n=sv.dataset.n,was=saved.has(n);
+  if(was)saved.delete(n);else{const it=seen.get(n)||(shared&&shared.items.find(x=>x.n===n))||saved.get(n)||{n,d:"",s:null,l:"—"};const {sample,...rest}=it;saved.set(n,rest)}
+  persist();toast(was?"Removed from collection":"Saved to collection ★");
+  if(view==="saved")renderSaved();else if(view==="results")renderResults();else if(view==="shared")renderShared();
+  $("cnt").textContent=saved.size;return}
+ const id=e.target.id;
+ if(id==="share"){
+  const base=location.href.split("#")[0];
+  const url=base+"#list="+encodeURIComponent(listName||"My stack")+"&r="+[...saved.keys()].map(encodeURIComponent).join(",");
+  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast("Share link copied ✓"),()=>toast("Couldn't copy automatically"));
+ }
+ if(id==="clear"){saved.clear();persist();renderSaved();$("cnt").textContent=0;toast("Collection cleared")}
+ if(id==="saveall"){shared.items.forEach(x=>{const {sample,...rest}=x;saved.set(x.n,rest)});persist();$("cnt").textContent=saved.size;toast("Saved "+shared.items.length+" repos ★");renderShared()}
+ if(id==="back")goHome();
+};
+window.addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{
+ if(e.key==="/"&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("hero").style.display="block";$("q").focus();$("q").select()}
+});
+
+/* ---------- Theme ---------- */
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme").textContent=t==="dark"?"🌙":"☀️";try{localStorage.setItem("rf-theme",t)}catch(e){}}
+let t0="dark";
+try{t0=localStorage.getItem("rf-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}
+setTheme(t0);
+$("theme").onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+
+/* ---------- Screens: welcome -> login -> app ---------- */
+function go(s){
+ document.body.setAttribute("data-screen",s);
+ if(s==="app"){window.scrollTo(0,0);try{sessionStorage.setItem("rf-in","1")}catch(e){}}
+}
+$("start").onclick=()=>go("login");
+$("navLogin").onclick=()=>go("login");
+$("backSplash").onclick=()=>go("splash");
+$("guest").onclick=()=>go("app");
+let signupMode=false;
+$("switchAuth").onclick=()=>{signupMode=!signupMode;$("authTitle").textContent=signupMode?"Create your account":"Welcome back";$("authSubtitle").textContent=signupMode?"Create an account to save your repo collections.":"Sign in to save your collections across devices.";$("authSubmit").textContent=signupMode?"Create account":"Sign in";$("switchPrompt").textContent=signupMode?"Already have an account?":"New to RepoFlow?";$("switchAuth").textContent=signupMode?"Sign in":"Create account";$("forgot").style.display=signupMode?"none":"block";$("pw").autocomplete=signupMode?"new-password":"current-password";updateLoginProtection()};
+$("showPw").onclick=()=>{const inp=$("pw");inp.type=inp.type==="password"?"text":"password";$("showPw").textContent=inp.type==="password"?"Show password":"Hide password"};
+const LOCK_MS=60*60*1000, ATTEMPT_KEY="rf-login-protection-demo";
+function readAttemptState(email){try{return JSON.parse(localStorage.getItem(ATTEMPT_KEY+":"+email)||"{attempts:0,lockedUntil:0}")}catch(e){return {attempts:0,lockedUntil:0}}}
+function saveAttemptState(email,state){try{localStorage.setItem(ATTEMPT_KEY+":"+email,JSON.stringify(state))}catch(e){}}
+function showAttemptStatus(msg){const el=$("attemptStatus");el.style.display="block";el.textContent=msg}
+function updateLoginProtection(){if(signupMode){$("forgot").style.display="none";$("attemptStatus").style.display="none";$("authSubmit").disabled=false;return}$("forgot").style.display="block";const email=$("em").value.trim().toLowerCase();if(!email){$("attemptStatus").style.display="none";$("authSubmit").disabled=false;return}const state=readAttemptState(email);if(state.lockedUntil>Date.now()){const remain=Math.ceil((state.lockedUntil-Date.now())/1000),mm=String(Math.floor(remain/60)).padStart(2,"0"),ss=String(remain%60).padStart(2,"0");showAttemptStatus("🔒 Too many incorrect attempts. Try again in "+mm+":"+ss+".");$("authSubmit").disabled=true}else{$("authSubmit").disabled=false;if(state.attempts>=3)showAttemptStatus("⚠️ "+state.attempts+" incorrect attempts. You can reset your password above.");else $("attemptStatus").style.display="none"}}
+$("em").addEventListener("input",updateLoginProtection);
+setInterval(updateLoginProtection,1000);
+
+window.rfAuth={
+  readAttemptState,
+  saveAttemptState,
+  showAttemptStatus,
+  updateLoginProtection,
+  isSignupMode:()=>signupMode,
+  go,
+  toast
+};
+
+(function(){
+ let inApp=false;
+ try{inApp=sessionStorage.getItem("rf-in")==="1"}catch(e){}
+ if(inApp||/^#list=/.test(location.hash))go("app");
+})();
+
+/* ---------- Animations: typing placeholder + scroll reveal ---------- */
+(function(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const ideas=["an AI chatbot","a shopping website","a mobile app","a 2D game","my portfolio","a SaaS startup"];
+ let i=0,j=0,del=false;
+ function tick(){
+  const q=$("q");
+  if(q.value||document.activeElement===q){q.placeholder="Describe what you want to build…";setTimeout(tick,1200);return}
+  const w=ideas[i];
+  q.placeholder="I want to build "+w.slice(0,j)+"▌";
+  if(!del&&j<w.length){j++;setTimeout(tick,70)}
+  else if(!del){del=true;setTimeout(tick,1400)}
+  else if(j>0){j--;setTimeout(tick,35)}
+  else{del=false;i=(i+1)%ideas.length;setTimeout(tick,300)}
+ }
+ tick();
+})();
+(function(){
+ const rv=document.querySelectorAll(".step,.feat,.sec>h2");
+ rv.forEach((el,k)=>{el.classList.add("rv");el.style.transitionDelay=(k%4)*80+"ms"});
+ if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+  rv.forEach(el=>io.observe(el));
+ }else rv.forEach(el=>el.classList.add("in"));
+})();
+
+render();route();
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    sendPasswordResetEmail,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCODa7a0eHnP2Q6ibBJVUWYYRVj-CToylk",
+    authDomain: "repoflow-1f6c5.firebaseapp.com",
+    projectId: "repoflow-1f6c5",
+    storageBucket: "repoflow-1f6c5.firebasestorage.app",
+    messagingSenderId: "935559152824",
+    appId: "1:935559152824:web:302e526dc5b928b0b5204d"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const loginForm = document.getElementById("loginForm");
+  const emailInput = document.getElementById("em");
+  const pwInput = document.getElementById("pw");
+  const submitBtn = document.getElementById("authSubmit");
+  const forgotBtn = document.getElementById("forgot");
+  const navLoginBtn = document.getElementById("navLogin");
+
+  function friendlyError(err) {
+    const code = err?.code || "";
+    if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
+      return "Invalid email or password.";
+    }
+    if (code === "auth/email-already-in-use") {
+      return "An account with this email already exists.";
+    }
+    if (code === "auth/weak-password") {
+      return "Password should be at least 8 characters.";
+    }
+    if (code === "auth/invalid-email") {
+      return "Please enter a valid email address.";
+    }
+    if (code === "auth/too-many-requests") {
+      return "Too many attempts. Please wait a bit and try again.";
+    }
+    return err?.message || "Authentication failed.";
+  }
+
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const rawEmail = emailInput.value.trim();
+    const email = rawEmail.toLowerCase();
+    const password = pwInput.value;
+    const isSignup = window.rfAuth.isSignupMode();
+
+    if (!isSignup) {
+      const state = window.rfAuth.readAttemptState(email);
+      if (state.lockedUntil > Date.now()) {
+        window.rfAuth.updateLoginProtection();
+        return;
+      }
+    }
+
+    submitBtn.disabled = true;
+    const prevLabel = submitBtn.textContent;
+    submitBtn.textContent = isSignup ? "Creating account…" : "Signing in…";
+
+    try {
+      if (isSignup) {
+        await createUserWithEmailAndPassword(auth, rawEmail, password);
+        window.rfAuth.toast("Account created! Welcome to RepoFlow.");
+      } else {
+        await signInWithEmailAndPassword(auth, rawEmail, password);
+        window.rfAuth.saveAttemptState(email, { attempts: 0, lockedUntil: 0 });
+        window.rfAuth.toast("Signed in successfully!");
+      }
+      window.rfAuth.go("app");
+    } catch (err) {
+      if (!isSignup) {
+        const state = window.rfAuth.readAttemptState(email);
+        const attempts = (state.attempts || 0) + 1;
+        const lockedUntil = attempts >= 5 ? Date.now() + 60 * 60 * 1000 : 0;
+        window.rfAuth.saveAttemptState(email, { attempts, lockedUntil });
+        window.rfAuth.updateLoginProtection();
+      }
+      window.rfAuth.toast(friendlyError(err));
+    } finally {
+      submitBtn.textContent = prevLabel;
+      window.rfAuth.updateLoginProtection();
+    }
+  });
+
+  forgotBtn.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+    if (!email) {
+      window.rfAuth.toast("Enter your email first.");
+      emailInput.focus();
+      return;
+    }
+    forgotBtn.disabled = true;
+    try {
+      await sendPasswordResetEmail(auth, email);
+      window.rfAuth.toast("Password reset email sent! Check your inbox.");
+    } catch (err) {
+      window.rfAuth.toast(friendlyError(err));
+    } finally {
+      forgotBtn.disabled = false;
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      navLoginBtn.textContent = "Account";
+      navLoginBtn.title = `Signed in as ${user.email || "user"}`;
+      navLoginBtn.onclick = async () => {
+        try {
+          await signOut(auth);
+          window.rfAuth.toast("Signed out");
+          window.rfAuth.go("login");
+        } catch (err) {
+          window.rfAuth.toast(friendlyError(err));
+        }
+      };
+    } else {
+      navLoginBtn.textContent = "Login";
+      navLoginBtn.title = "Sign in to RepoFlow";
+      navLoginBtn.onclick = () => window.rfAuth.go("login");
+    }
+  });
+</script>
+</body>
+</html>
