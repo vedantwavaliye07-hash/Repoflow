@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RepoFlow</title>
 <style>
-:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--mute:#8b949e;--accent:#58a6ff;--green:#3fb950;--gold:#e3b341}
-:root[data-theme=light]{--bg:#ffffff;--card:#f6f8fa;--line:#d0d7de;--text:#1f2328;--mute:#656d76;--accent:#0969da;--green:#1a7f37;--gold:#9a6700}
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--mute:#8b949e;--accent:#58a6ff;--green:#3fb950;--gold:#e3b341;--red:#f85149}
+:root[data-theme=light]{--bg:#ffffff;--card:#f6f8fa;--line:#d0d7de;--text:#1f2328;--mute:#656d76;--accent:#0969da;--green:#1a7f37;--gold:#9a6700;--red:#cf222e}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:background .25s,color .25s}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
 nav{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:14px 16px}
-nav>div:last-child{display:flex;align-items:center}
+nav>div:last-child{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .logo{font-weight:700;font-size:20px;cursor:pointer}.logo span{color:var(--accent)}
-nav button{background:none;border:0;color:var(--mute);font-size:14px;margin-left:16px;cursor:pointer}
+nav button{background:none;border:0;color:var(--mute);font-size:14px;margin-left:12px;cursor:pointer}
 nav button:hover,nav button.on{color:var(--accent)}
 .hero{text-align:center;padding:44px 0 20px}
 .hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px;line-height:1.15}
@@ -62,9 +62,12 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 .empty{text-align:center;color:var(--mute);padding:40px 0}
 .collhead{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .collhead input{flex:1;min-width:160px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px}
-.btn{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13px;cursor:pointer}
+.btn{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13px;cursor:pointer;font-weight:500}
 .btn:hover{border-color:var(--accent)}
 .btn.pri{background:var(--accent);color:#04121f;border-color:var(--accent);font-weight:600}
+.btn.danger{border-color:rgba(248,81,73,.45);color:var(--red)}
+.btn.danger:hover{background:rgba(248,81,73,.12)}
+.btn.sm{padding:6px 10px;font-size:12px}
 .sec{margin-top:54px}
 .sec>h2{text-align:center;font-size:24px;margin:0 0 22px}
 .steps,.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
@@ -140,7 +143,6 @@ body[data-screen=login] #login{display:flex}
 .lnk{display:block;width:100%;background:none;border:0;color:var(--accent);font-size:14px;cursor:pointer;margin-top:14px;padding:6px}
 .lnk.sm{color:var(--mute);font-size:12px;margin-top:2px}
 .lnote{margin:10px 0 0;font-size:12px;color:var(--gold);text-align:center}
-/* RepoFlow blue theme authentication */
 #login{background:radial-gradient(600px 420px at 20% 25%,rgba(88,166,255,.22),transparent 70%),radial-gradient(520px 400px at 85% 75%,rgba(9,105,218,.14),transparent 70%),var(--bg)}
 .lcard{border-color:rgba(88,166,255,.38);box-shadow:0 18px 55px rgba(88,166,255,.12),0 0 35px rgba(9,105,218,.08)}
 .lbrand{color:var(--text)}
@@ -150,6 +152,41 @@ body[data-screen=login] #login{display:flex}
 .lcard input:focus{outline:2px solid var(--accent)}
 .lbtn:hover{border-color:var(--accent)}
 .lnk{color:var(--accent)}
+
+/* Profile & Projects Styling */
+.prof-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.prof-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.prof-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--green));color:#04121f;font-weight:800;font-size:26px;display:grid;place-items:center;flex-shrink:0}
+:root[data-theme=light] .prof-avatar{color:#fff}
+.prof-meta h2{margin:0 0 4px;font-size:22px}
+.prof-meta p{margin:0;color:var(--mute);font-size:14px}
+.prof-badge{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--accent);color:var(--accent)}
+.prof-badge.guest{border-color:var(--gold);color:var(--gold)}
+.prof-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}
+.pstat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pstat b{display:block;font-size:20px;color:var(--text);margin-bottom:2px}
+.pstat span{font-size:12px;color:var(--mute)}
+.prof-form{display:grid;gap:14px;margin-top:16px}
+.prof-form label{display:block;font-size:13px;color:var(--mute)}
+.prof-form input,.prof-form select,.prof-form textarea{width:100%;margin-top:6px;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px;font-family:inherit}
+.prof-form input:focus,.prof-form select:focus,.prof-form textarea:focus{outline:2px solid var(--accent)}
+.prof-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.proj-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.proj-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.ptab{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:12px;cursor:pointer}
+.ptab.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.proj-list{display:grid;gap:12px}
+.pitem{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pitem-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.pitem h4{margin:0;font-size:16px;color:var(--text)}
+.pstatus{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.pstatus.inc{background:rgba(227,179,65,.14);border:1px solid rgba(227,179,65,.45);color:var(--gold)}
+.pstatus.done{background:rgba(63,185,80,.14);border:1px solid rgba(63,185,80,.45);color:var(--green)}
+.pitem p{margin:0;font-size:13px;color:var(--mute);line-height:1.45}
+.ptags{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute);background:var(--card)}
+.pitem-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -203,6 +240,7 @@ body[data-screen=login] #login{display:flex}
       <button data-v="explore" id="navExplore" class="on">Explore</button>
       <button data-v="chat" id="navChat">AI Guide</button>
       <button data-v="saved" id="navSaved">Saved (<span id="cnt">0</span>)</button>
+      <button data-v="profile" id="navProfile">Profile</button>
       <button id="navLogin" class="login-nav" type="button" style="color:var(--accent);border:1px solid var(--accent);border-radius:9px;padding:7px 11px;margin-left:10px">Login</button>
       <button id="theme" aria-label="Toggle theme" title="Toggle theme">🌙</button>
     </div>
@@ -228,13 +266,97 @@ body[data-screen=login] #login{display:flex}
     <p class="hint">Press <kbd>/</kbd> to search</p>
   </section>
 
+  <section id="chatpanel" style="display:none;max-width:760px;margin:28px auto 50px">
+    <div style="text-align:center;margin-bottom:20px"><h1 style="font-size:clamp(25px,5vw,36px);margin:0 0 8px">Project <em style="font-style:normal;color:var(--accent)">AI Guide</em></h1><p style="color:var(--mute);margin:0">Describe your app. Get a plan first, then find the repositories you need.</p></div>
+    <div id="chatmsgs" style="min-height:280px;max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:12px"><div class="rfmsg bot">Hi! What app or project do you want to build? Tell me your idea in simple words. I’ll help outline the main parts and what to build first, then you can go to Explore to search repositories.</div></div>
+    <form id="chatform" class="search" style="margin-top:12px"><input id="chatinput" placeholder="e.g. I want to build a food delivery app…" autocomplete="off"><button type="submit">Send</button></form>
+    <div style="display:flex;justify-content:center;margin-top:14px"><button class="btn pri" id="toSearch" type="button">Go to Explore & search repos →</button></div>
+    <p class="mute" style="text-align:center;margin-top:10px">Guide prototype: responses use project templates; connected AI is not enabled yet.</p>
+  </section>
 
-<section id="chatpanel" style="display:none;max-width:760px;margin:28px auto 50px">
-<div style="text-align:center;margin-bottom:20px"><h1 style="font-size:clamp(25px,5vw,36px);margin:0 0 8px">Project <em style="font-style:normal;color:var(--accent)">AI Guide</em></h1><p style="color:var(--mute);margin:0">Describe your app. Get a plan first, then find the repositories you need.</p></div>
-<div id="chatmsgs" style="min-height:280px;max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:12px"><div class="rfmsg bot">Hi! What app or project do you want to build? Tell me your idea in simple words. I’ll help outline the main parts and what to build first, then you can go to Explore to search repositories.</div></div>
-<form id="chatform" class="search" style="margin-top:12px"><input id="chatinput" placeholder="e.g. I want to build a food delivery app…" autocomplete="off"><button type="submit">Send</button></form>
-<div style="display:flex;justify-content:center;margin-top:14px"><button class="btn pri" id="toSearch" type="button">Go to Explore & search repos →</button></div>
-<p class="mute" style="text-align:center;margin-top:10px">Guide prototype: responses use project templates; connected AI is not enabled yet.</p></section>
+  <section id="profilepanel" style="display:none;max-width:760px;margin:28px auto 50px">
+    <div style="text-align:center;margin-bottom:20px">
+      <h1 style="font-size:clamp(25px,5vw,36px);margin:0 0 8px">Your <em style="font-style:normal;color:var(--accent)">Profile</em></h1>
+      <p style="color:var(--mute);margin:0">Manage your RepoFlow identity, track incomplete projects, and view saved stacks.</p>
+    </div>
+
+    <div class="prof-card">
+      <div class="prof-top">
+        <div class="prof-avatar" id="profAvatar">G</div>
+        <div class="prof-meta">
+          <h2 id="profDisplayName">Guest Builder</h2>
+          <p id="profEmail">Not signed in · browsing locally</p>
+          <span class="prof-badge guest" id="profStatusBadge">Guest Session</span>
+        </div>
+      </div>
+
+      <div class="prof-stats">
+        <div class="pstat"><b id="profIncompleteCount">0</b><span>Incomplete Projects</span></div>
+        <div class="pstat"><b id="profProjectCount">0</b><span>Total Projects</span></div>
+        <div class="pstat"><b id="profSavedCount">0</b><span>Saved Repositories</span></div>
+        <div class="pstat"><b id="profListName">My stack</b><span>Active Collection</span></div>
+        <div class="pstat"><b id="profUid" style="font-size:13px;word-break:break-all">—</b><span>User ID</span></div>
+      </div>
+
+      <form class="prof-form" id="profileForm">
+        <label>Display Name
+          <input type="text" id="profNameInput" maxlength="40" placeholder="Enter your name (e.g. Vedant)">
+        </label>
+        <button class="btn pri" type="submit" id="saveProfileBtn" style="justify-self:start">Save Profile</button>
+      </form>
+
+      <div class="prof-actions">
+        <button class="btn" type="button" id="profGoSaved">View Saved Repos →</button>
+        <button class="btn pri" type="button" id="profLoginBtn">Sign In / Create Account</button>
+        <button class="btn danger" type="button" id="profSignOutBtn" style="display:none">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="prof-card" style="margin-top:20px">
+      <div class="proj-head">
+        <div>
+          <h3 style="margin:0 0 4px;font-size:19px">My Projects</h3>
+          <p style="margin:0;color:var(--mute);font-size:13px">Track your ongoing and incomplete builds, or search GitHub repos for any project.</p>
+        </div>
+        <button class="btn pri" type="button" id="toggleAddProj">+ Add Project</button>
+      </div>
+
+      <form class="prof-form" id="addProjForm" style="display:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+          <label>Project Name *
+            <input type="text" id="projTitleInput" maxlength="60" placeholder="e.g. RepoFlow Web App" required>
+          </label>
+          <label>Status
+            <select id="projStatusInput">
+              <option value="incomplete" selected>Incomplete / In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+        </div>
+        <label>Tech Stack / Tags (comma-separated)
+          <input type="text" id="projTagsInput" maxlength="80" placeholder="e.g. HTML, Firebase, Vercel">
+        </label>
+        <label>Description / Next Step
+          <textarea id="projDescInput" rows="2" maxlength="240" placeholder="What are you building or finishing next?"></textarea>
+        </label>
+        <label>Repository or Live URL (optional)
+          <input type="url" id="projUrlInput" placeholder="https://github.com/username/repo">
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn pri" type="submit">Save Project</button>
+          <button class="btn" type="button" id="cancelAddProj">Cancel</button>
+        </div>
+      </form>
+
+      <div class="proj-tabs" id="projFilterTabs" style="margin-bottom:14px">
+        <button type="button" class="ptab on" data-pf="all">All (<span id="pfAllCnt">0</span>)</button>
+        <button type="button" class="ptab" data-pf="incomplete">Incomplete (<span id="pfIncCnt">0</span>)</button>
+        <button type="button" class="ptab" data-pf="completed">Completed (<span id="pfDoneCnt">0</span>)</button>
+      </div>
+
+      <div class="proj-list" id="projList"></div>
+    </div>
+  </section>
 
   <div id="detected"></div>
   <div id="banner"></div>
@@ -307,7 +429,7 @@ const TYPES=[
  {id:"portfolio",label:"Portfolio / blog",keys:["portfolio","personal site","resume","blog","landing page","personal website"],cats:[["static","topic:static-site-generator"],["styling","topic:tailwindcss"],["deploy","topic:deployment"]]}
 ];
 const DEFAULT={id:"web",label:"General web app",cats:[["frontend","topic:react"],["backend","topic:api"],["auth","topic:authentication"],["database","topic:database"],["deploy","topic:deployment"]]};
-const kre=k=>new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z0-9]|$)");
+const kre=k=>new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\]/g,"\$&")+"([^a-z0-9]|$)");
 function detect(text){
  const t=text.toLowerCase();
  const hit=TYPES.map(ty=>({ty,h:ty.keys.filter(k=>kre(k).test(t)).length})).filter(x=>x.h).sort((a,b)=>b.h-a.h).slice(0,2).map(x=>x.ty);
@@ -335,7 +457,7 @@ async function liveCat(q){
 }
 
 /* ---------- State ---------- */
-let view="home",current=null,results=null,reqId=0,shared=null;
+let view="home",current=null,results=null,reqId=0,shared=null,currentUser=null,projFilter="all";
 const F={lang:"All"};
 const seen=new Map();
 const saved=new Map();
@@ -346,6 +468,114 @@ try{
 }catch(e){}
 function persist(){try{localStorage.setItem("rf-saved",JSON.stringify([...saved.values()]));localStorage.setItem("rf-listname",listName)}catch(e){}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2000)}
+
+/* ---------- Projects Storage & Rendering ---------- */
+function projStorageKey(){
+ return "rf-projects:"+(currentUser?currentUser.uid:"guest");
+}
+function loadProjects(){
+ const key=projStorageKey();
+ try{
+  const raw=localStorage.getItem(key);
+  if(raw)return JSON.parse(raw);
+ }catch(e){}
+ const starters=[
+  {
+   id:"proj-repoflow",
+   title:"RepoFlow Web App",
+   status:"incomplete",
+   tags:["HTML","JavaScript","Firebase","Vercel"],
+   desc:"Developer discovery platform with Firebase Auth, Profile & Project tracker, and Vercel deployment.",
+   url:""
+  },
+  {
+   id:"proj-cpp",
+   title:"C++ Programming & Compiler Setup",
+   status:"incomplete",
+   tags:["C++","GCC / Clang","CLI"],
+   desc:"Configuring local C++ compiler toolchain and practicing core data structures and algorithms.",
+   url:""
+  }
+ ];
+ saveProjects(starters);
+ return starters;
+}
+function saveProjects(list){
+ try{localStorage.setItem(projStorageKey(),JSON.stringify(list))}catch(e){}
+}
+function renderProjects(){
+ const all=loadProjects();
+ const inc=all.filter(p=>p.status!=="completed");
+ const done=all.filter(p=>p.status==="completed");
+ $("profTotalCnt")&&($("profTotalCnt").textContent=all.length);
+ $("profProjectCount").textContent=all.length;
+ $("profIncompleteCount").textContent=inc.length;
+ $("pfAllCnt").textContent=all.length;
+ $("pfIncCnt").textContent=inc.length;
+ $("pfDoneCnt").textContent=done.length;
+
+ document.querySelectorAll("#projFilterTabs .ptab").forEach(btn=>{
+  btn.classList.toggle("on",btn.dataset.pf===projFilter);
+ });
+
+ const shown=projFilter==="incomplete"?inc:projFilter==="completed"?done:all;
+ if(!shown.length){
+  $("projList").innerHTML=`<div class="empty" style="padding:24px 0">No ${projFilter==="all"?"":projFilter+" "}projects here yet. Click <b>+ Add Project</b> to add one.</div>`;
+  return;
+ }
+ $("projList").innerHTML=shown.map(p=>{
+  const isDone=p.status==="completed";
+  const tagsHtml=(p.tags||[]).filter(Boolean).map(t=>`<span class="ptag">${esc(t)}</span>`).join("");
+  const safeUrl=p.url&&/^https?:\/\//i.test(p.url)?p.url:"";
+  return `<div class="pitem" data-pid="${esc(p.id)}">
+   <div class="pitem-top">
+    <h4>${esc(p.title)}</h4>
+    <span class="pstatus ${isDone?"done":"inc"}">${isDone?"✓ Completed":"⏳ Incomplete"}</span>
+   </div>
+   ${p.desc?`<p>${esc(p.desc)}</p>`:""}
+   ${tagsHtml?`<div class="ptags">${tagsHtml}</div>`:""}
+   <div class="pitem-foot">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <button type="button" class="btn sm" data-act="toggle">${isDone?"Reopen as Incomplete":"Mark Complete ✓"}</button>
+     <button type="button" class="btn sm" data-act="repos">Find Repos →</button>
+     ${safeUrl?`<a class="btn sm" href="${esc(safeUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Open Link ↗</a>`:""}
+    </div>
+    <button type="button" class="btn sm danger" data-act="del">Delete</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+/* ---------- Profile Rendering ---------- */
+function renderProfile(){
+ $("profSavedCount").textContent=saved.size;
+ $("profListName").textContent=listName||"My stack";
+ const localName=(()=>{try{return localStorage.getItem("rf-profile-name")||""}catch(e){return ""}})();
+ if(currentUser){
+  const name=currentUser.displayName||localName||currentUser.email.split("@")[0]||"RepoFlow Builder";
+  $("profDisplayName").textContent=name;
+  $("profEmail").textContent=currentUser.email||"Signed-in account";
+  $("profAvatar").textContent=name.charAt(0).toUpperCase();
+  $("profStatusBadge").textContent="Verified Firebase Account";
+  $("profStatusBadge").classList.remove("guest");
+  $("profUid").textContent=currentUser.uid;
+  $("profNameInput").value=currentUser.displayName||localName||"";
+  $("profLoginBtn").style.display="none";
+  $("profSignOutBtn").style.display="inline-block";
+ }else{
+  const name=localName||"Guest Builder";
+  $("profDisplayName").textContent=name;
+  $("profEmail").textContent="Not signed in · data saved in this browser";
+  $("profAvatar").textContent=name.charAt(0).toUpperCase();
+  $("profStatusBadge").textContent="Guest Session";
+  $("profStatusBadge").classList.add("guest");
+  $("profUid").textContent="Local Guest";
+  $("profNameInput").value=localName;
+  $("profLoginBtn").style.display="inline-block";
+  $("profSignOutBtn").style.display="none";
+ }
+ renderProjects();
+}
 
 /* ---------- Rendering ---------- */
 function card(x){
@@ -358,13 +588,16 @@ function card(x){
 }
 function render(){
  $("cnt").textContent=saved.size;
- const nav=(view==="saved"||view==="shared")?"saved":view==="chat"?"chat":"explore";
+ const nav=(view==="saved"||view==="shared")?"saved":view==="chat"?"chat":view==="profile"?"profile":"explore";
  document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===nav));
  $("landing").style.display=view==="home"?"block":"none";
  $("chatpanel").style.display=view==="chat"?"block":"none";
- ["detected","banner","filters","head","out"].forEach(id=>$(id).style.display=nav==="chat"?"none":"");
- $("hero").style.display=(nav==="saved"||nav==="chat")?"none":"block";
+ $("profilepanel").style.display=view==="profile"?"block":"none";
+ const hideSearchArea=(nav==="chat"||nav==="profile");
+ ["detected","banner","filters","head","out"].forEach(id=>$(id).style.display=hideSearchArea?"none":"");
+ $("hero").style.display=(nav==="saved"||hideSearchArea)?"none":"block";
  $("detected").innerHTML="";$("banner").innerHTML="";$("filters").innerHTML="";
+ if(view==="profile"){renderProfile();return}
  if(view==="home"){$("head").textContent="";$("out").innerHTML="";return}
  if(view==="saved")return renderSaved();
  if(view==="shared")return renderShared();
@@ -451,8 +684,90 @@ $("form").onsubmit=e=>{e.preventDefault();const v=$("q").value.trim();if(!v){toa
 $("home").onclick=goHome;
 $("navExplore").onclick=()=>{if(results&&current){view="results";render()}else goHome()};
 $("navChat").onclick=()=>{view="chat";render();window.scrollTo({top:0,behavior:"smooth"})};
+$("navProfile").onclick=()=>{view="profile";render();window.scrollTo({top:0,behavior:"smooth"})};
+$("profGoSaved").onclick=()=>{view="saved";render();window.scrollTo({top:0})};
+$("profLoginBtn").onclick=()=>go("login");
+
+/* Project Form & List Events */
+$("toggleAddProj").onclick=()=>{
+ const f=$("addProjForm");
+ f.style.display=f.style.display==="none"?"grid":"none";
+ if(f.style.display==="grid")$("projTitleInput").focus();
+};
+$("cancelAddProj").onclick=()=>{$("addProjForm").reset();$("addProjForm").style.display="none"};
+$("addProjForm").onsubmit=e=>{
+ e.preventDefault();
+ const title=$("projTitleInput").value.trim();
+ if(!title){toast("Enter a project name");return}
+ const status=$("projStatusInput").value;
+ const tags=$("projTagsInput").value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,8);
+ const desc=$("projDescInput").value.trim();
+ const url=$("projUrlInput").value.trim();
+ const list=loadProjects();
+ list.unshift({id:"proj-"+Date.now(),title,status,tags,desc,url});
+ saveProjects(list);
+ $("addProjForm").reset();
+ $("addProjForm").style.display="none";
+ renderProjects();
+ toast("Project added ✓");
+};
+$("projFilterTabs").onclick=e=>{
+ const tab=e.target.closest(".ptab");if(!tab)return;
+ projFilter=tab.dataset.pf;
+ renderProjects();
+};
+$("projList").onclick=e=>{
+ const btn=e.target.closest("button[data-act]");if(!btn)return;
+ const cardEl=btn.closest(".pitem");if(!cardEl)return;
+ const pid=cardEl.dataset.pid;
+ const act=btn.dataset.act;
+ const list=loadProjects();
+ const idx=list.findIndex(p=>p.id===pid);
+ if(idx===-1)return;
+ if(act==="toggle"){
+  list[idx].status=list[idx].status==="completed"?"incomplete":"completed";
+  saveProjects(list);
+  renderProjects();
+  toast(list[idx].status==="completed"?"Marked as completed ✓":"Reopened as incomplete");
+ }else if(act==="del"){
+  list.splice(idx,1);
+  saveProjects(list);
+  renderProjects();
+  toast("Project removed");
+ }else if(act==="repos"){
+  const p=list[idx];
+  const query=[p.title,...(p.tags||[])].join(" ").trim();
+  view="home";render();
+  $("q").value=query;
+  analyze(query);
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+};
+
 function chatBubble(text,who){const d=document.createElement("div");d.className="rfmsg "+who;d.textContent=text;$("chatmsgs").appendChild(d);$("chatmsgs").scrollTop=$("chatmsgs").scrollHeight}
-$("chatform").onsubmit=e=>{e.preventDefault();const v=$("chatinput").value.trim();if(!v)return;$("chatinput").value="";chatBubble(v,"user");const low=v.toLowerCase();let parts="• Frontend / UI\n• Backend and APIs\n• Database\n• Authentication (if users log in)\n• Deployment";if(/game|gaming|2d|3d/.test(low))parts="• Core game engine / starter project\n• Game UI and controls\n• Physics and animation\n• Assets and sound\n• Backend / multiplayer only if needed";else if(/shop|ecommerce|e-commerce|store/.test(low))parts="• Product catalog and frontend\n• Cart and checkout\n• Backend / APIs\n• Database\n• Payments and authentication";else if(/food|delivery/.test(low))parts="• Customer app UI\n• Restaurant/admin dashboard\n• Backend and database\n• Maps / delivery tracking\n• Payments and authentication";setTimeout(()=>chatBubble("Here’s a sensible starting breakdown for your idea:\n\n"+parts+"\n\nStart with the core screens and data flow, then choose technologies. When you’re ready, use ‘Go to Explore & search repos’ to find GitHub repositories for your requirements.\n\nThis is a starter plan—tell me more about your features to refine it.","bot"),180)};
+$("chatform").onsubmit=e=>{e.preventDefault();const v=$("chatinput").value.trim();if(!v)return;$("chatinput").value="";chatBubble(v,"user");const low=v.toLowerCase();let parts="• Frontend / UI
+• Backend and APIs
+• Database
+• Authentication (if users log in)
+• Deployment";if(/game|gaming|2d|3d/.test(low))parts="• Core game engine / starter project
+• Game UI and controls
+• Physics and animation
+• Assets and sound
+• Backend / multiplayer only if needed";else if(/shop|ecommerce|e-commerce|store/.test(low))parts="• Product catalog and frontend
+• Cart and checkout
+• Backend / APIs
+• Database
+• Payments and authentication";else if(/food|delivery/.test(low))parts="• Customer app UI
+• Restaurant/admin dashboard
+• Backend and database
+• Maps / delivery tracking
+• Payments and authentication";setTimeout(()=>chatBubble("Here’s a sensible starting breakdown for your idea:
+
+"+parts+"
+
+Start with the core screens and data flow, then choose technologies. When you’re ready, use ‘Go to Explore & search repos’ to find GitHub repositories for your requirements.
+
+This is a starter plan—tell me more about your features to refine it.","bot"),180)};
 $("toSearch").onclick=()=>{const msg=[...$("chatmsgs").querySelectorAll(".rfmsg.user")].map(x=>x.textContent).join(" ").trim();if(!msg){toast("Tell me your project idea in chat first");return}view="home";render();$("q").value=msg;analyze(msg);window.scrollTo({top:0,behavior:"smooth"})};
 
 $("navSaved").onclick=()=>{view="saved";render();window.scrollTo({top:0})};
@@ -518,6 +833,8 @@ window.rfAuth={
   showAttemptStatus,
   updateLoginProtection,
   isSignupMode:()=>signupMode,
+  setCurrentUser:u=>{currentUser=u;if(view==="profile")renderProfile()},
+  renderProfile,
   go,
   toast
 };
@@ -565,6 +882,7 @@ render();route();
     createUserWithEmailAndPassword,
     sendPasswordResetEmail,
     onAuthStateChanged,
+    updateProfile,
     signOut
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
@@ -586,6 +904,10 @@ render();route();
   const submitBtn = document.getElementById("authSubmit");
   const forgotBtn = document.getElementById("forgot");
   const navLoginBtn = document.getElementById("navLogin");
+  const profileForm = document.getElementById("profileForm");
+  const profNameInput = document.getElementById("profNameInput");
+  const saveProfileBtn = document.getElementById("saveProfileBtn");
+  const profSignOutBtn = document.getElementById("profSignOutBtn");
 
   function friendlyError(err) {
     const code = err?.code || "";
@@ -669,9 +991,43 @@ render();route();
     }
   });
 
+  profileForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const newName = profNameInput.value.trim();
+    saveProfileBtn.disabled = true;
+    try {
+      localStorage.setItem("rf-profile-name", newName);
+    } catch (err) {}
+    try {
+      if (auth.currentUser) {
+        await updateProfile(auth.currentUser, { displayName: newName || null });
+        window.rfAuth.setCurrentUser(auth.currentUser);
+        window.rfAuth.toast("Firebase profile updated ✓");
+      } else {
+        window.rfAuth.renderProfile();
+        window.rfAuth.toast("Local profile name saved ✓");
+      }
+    } catch (err) {
+      window.rfAuth.toast(friendlyError(err));
+    } finally {
+      saveProfileBtn.disabled = false;
+    }
+  });
+
+  profSignOutBtn.addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+      window.rfAuth.toast("Signed out");
+      window.rfAuth.go("login");
+    } catch (err) {
+      window.rfAuth.toast(friendlyError(err));
+    }
+  });
+
   onAuthStateChanged(auth, (user) => {
+    window.rfAuth.setCurrentUser(user);
     if (user) {
-      navLoginBtn.textContent = "Account";
+      navLoginBtn.textContent = "Sign Out";
       navLoginBtn.title = `Signed in as ${user.email || "user"}`;
       navLoginBtn.onclick = async () => {
         try {
