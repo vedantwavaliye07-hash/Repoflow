@@ -140,6 +140,7 @@ body[data-screen=login] #login{display:flex}
 .lnk{display:block;width:100%;background:none;border:0;color:var(--accent);font-size:14px;cursor:pointer;margin-top:14px;padding:6px}
 .lnk.sm{color:var(--mute);font-size:12px;margin-top:2px}
 .lnote{margin:10px 0 0;font-size:12px;color:var(--gold);text-align:center}
+/* RepoFlow blue theme authentication */
 #login{background:radial-gradient(600px 420px at 20% 25%,rgba(88,166,255,.22),transparent 70%),radial-gradient(520px 400px at 85% 75%,rgba(9,105,218,.14),transparent 70%),var(--bg)}
 .lcard{border-color:rgba(88,166,255,.38);box-shadow:0 18px 55px rgba(88,166,255,.12),0 0 35px rgba(9,105,218,.08)}
 .lbrand{color:var(--text)}
@@ -149,6 +150,121 @@ body[data-screen=login] #login{display:flex}
 .lcard input:focus{outline:2px solid var(--accent)}
 .lbtn:hover{border-color:var(--accent)}
 .lnk{color:var(--accent)}
+/* ---------- Profile ---------- */
+.prof-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.avatar{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;background:linear-gradient(135deg,#58a6ff,#3fb950);color:#04121f}
+.prof-info{flex:1;min-width:180px}
+.prof-info h2{margin:0 0 4px;font-size:20px;word-break:break-all}
+.prof-acts{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;color:var(--text);font:inherit}
+button.stat{cursor:pointer}button.stat:hover{border-color:var(--accent)}
+.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--mute)}
+.stat.g b{color:var(--green)}.stat.y b{color:var(--gold)}
+.tabs{display:flex;gap:4px;margin:24px 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:9px 12px;cursor:pointer;font-size:14px;margin-bottom:-1px}
+.tabs button.on{color:var(--text);border-color:var(--accent);font-weight:600}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.addp{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.addp input{flex:1;min-width:180px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;animation:rise .3s ease both}
+.proj.done{border-color:rgba(63,185,80,.45)}
+.proj-h{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.proj-h h3{margin:0;font-size:15px;line-height:1.35}
+.status{flex:none;font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.status.done{color:var(--green);border-color:var(--green)}.status.todo{color:var(--gold);border-color:var(--gold)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.ptasks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.ptasks label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.ptasks input{accent-color:var(--green);width:15px;height:15px}
+.ptasks label.ok{color:var(--text);text-decoration:line-through;text-decoration-color:var(--mute)}
+.pfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pfoot .btn{padding:6px 11px;font-size:12px}
+.pfoot .mute{margin-left:auto;font-size:12px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.hist .hi{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:14px}
+.hist .ht{flex:1;min-width:0;word-break:break-word}
+.hist time{flex:none;font-size:12px;color:var(--mute)}
+.daylbl{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 2px}
+.note{font-size:12px;color:var(--mute);margin-top:14px}
+/* ---------- Scroll animations ---------- */
+#sprog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#58a6ff,#3fb950,#a371f7);box-shadow:0 0 10px rgba(88,166,255,.6);pointer-events:none}
+#totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;display:grid;place-items:center;z-index:50;opacity:0;pointer-events:none;transform:translateY(16px) scale(.8);transition:opacity .3s,transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto;transform:none}
+#totop:hover{transform:translateY(-3px)}
+#totop svg{position:absolute;inset:-1px;width:48px;height:48px;transform:rotate(-90deg)}
+#totop circle{fill:none;stroke-width:3;stroke-linecap:round}
+#totop .trk{stroke:var(--line)}#totop .val{stroke:var(--green);stroke-dasharray:138.2;stroke-dashoffset:138.2}
+#totop span{font-size:18px;line-height:1}
+.blobs{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.blobs i{translate:0 var(--py,0)}
+.floaters{opacity:var(--fo,1)}
+.floaters span{translate:0 var(--fy,0)}
+.steps{position:relative}
+.flowline{position:absolute;height:3px;background:var(--line);border-radius:3px;z-index:2;pointer-events:none}
+.flowline i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#58a6ff,#3fb950);border-radius:3px;box-shadow:0 0 12px rgba(63,185,80,.55)}
+.flowline b{position:absolute;top:50%;left:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#3fb950;box-shadow:0 0 0 4px rgba(63,185,80,.22),0 0 16px #3fb950}
+.step b{position:relative;z-index:3;transition:box-shadow .45s,transform .45s,background .45s}
+.step b.lit{background:var(--green);transform:scale(1.14);box-shadow:0 0 0 5px rgba(63,185,80,.22),0 0 20px rgba(63,185,80,.7)}
+.sec>h2::after{content:"";display:block;width:0;height:3px;margin:10px auto 0;border-radius:3px;background:linear-gradient(90deg,#58a6ff,#3fb950);transition:width .9s cubic-bezier(.2,.7,.2,1) .25s}
+.sec>h2.in::after{width:64px}
+.feat,.step,.proj{position:relative}
+.card::before,.feat::before,.step::before,.proj::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(88,166,255,.14),transparent 65%)}
+.card:hover::before,.feat:hover::before,.step:hover::before,.proj:hover::before{opacity:1}
+.feat{transform-style:preserve-3d;will-change:transform}
+/* ---------- Feature card hover animations ---------- */
+.feat .ic{position:relative;display:inline-block}
+.feat .ic span{display:inline-block;transform-origin:50% 60%}
+/* ⚡ Live GitHub search: lightning strike */
+.f-bolt{overflow:hidden}
+.f-bolt .flash{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle at 70% 15%,rgba(255,232,120,.6),rgba(255,232,120,.1) 55%,transparent 80%)}
+.f-bolt .strike{position:absolute;right:6%;top:0;width:42%;height:75%;pointer-events:none;opacity:0;overflow:visible}
+.f-bolt .strike path{fill:none;stroke:#ffe066;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:200;stroke-dashoffset:200;filter:drop-shadow(0 0 3px #fff6c2) drop-shadow(0 0 9px #ffd43b)}
+.f-bolt .strike .br{stroke-width:1.4}
+.f-bolt .sp{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#ffe066;box-shadow:0 0 6px #ffd43b;opacity:0}
+.f-bolt:hover{border-color:#e3b341}
+.f-bolt:hover .flash{animation:zapFlash 2.4s infinite}
+.f-bolt:hover .strike{animation:zapOp 2.4s infinite}
+.f-bolt:hover .strike path{animation:zapDraw 2.4s infinite}
+.f-bolt:hover .ic span{animation:zapIcon 2.4s infinite}
+.f-bolt:hover .sp{animation:zapSpark 2.4s infinite}
+.f-bolt .sp:nth-of-type(1){--sx:-22px;--sy:-16px}.f-bolt .sp:nth-of-type(2){--sx:24px;--sy:-12px}
+.f-bolt .sp:nth-of-type(3){--sx:-18px;--sy:18px}.f-bolt .sp:nth-of-type(4){--sx:22px;--sy:16px}
+@keyframes zapDraw{0%{stroke-dashoffset:200}7%,100%{stroke-dashoffset:0}}
+@keyframes zapOp{0%,9%{opacity:1}11%{opacity:.15}14%{opacity:1}17%{opacity:.3}20%{opacity:1}30%,100%{opacity:0}}
+@keyframes zapFlash{0%{opacity:0}4%{opacity:1}7%{opacity:.1}11%{opacity:.85}15%{opacity:.2}19%{opacity:.6}32%,100%{opacity:0}}
+@keyframes zapIcon{0%{transform:none;filter:none}5%{transform:scale(1.5) rotate(-12deg);filter:drop-shadow(0 0 10px #ffd43b) brightness(1.4)}9%{transform:scale(1.15) rotate(8deg)}13%{transform:scale(1.4) rotate(-6deg);filter:drop-shadow(0 0 14px #ffd43b) brightness(1.5)}20%{transform:scale(1.2)}32%{transform:scale(1.12);filter:drop-shadow(0 0 6px #ffd43b)}100%{transform:scale(1.12);filter:drop-shadow(0 0 6px rgba(255,212,59,.6))}}
+@keyframes zapSpark{0%,4%{opacity:0;transform:none}6%{opacity:1}22%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.4)}100%{opacity:0}}
+/* 🧭 Idea analyzer: compass searches for direction + radar ping */
+.f-compass .ic::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px solid var(--accent);opacity:0;pointer-events:none}
+.f-compass:hover .ic span{animation:seek 1.8s ease-in-out infinite}
+.f-compass:hover .ic::after{animation:ping 1.8s ease-out infinite}
+@keyframes seek{0%{transform:rotate(0)}18%{transform:rotate(-55deg)}38%{transform:rotate(40deg)}55%{transform:rotate(-20deg)}70%{transform:rotate(10deg)}82%,100%{transform:rotate(0) scale(1.1)}}
+@keyframes ping{0%{opacity:.8;transform:scale(.6)}80%,100%{opacity:0;transform:scale(2.4)}}
+/* 📚 Collections: books hop, stars fly in */
+.f-books .st{position:absolute;left:50%;top:0;font-size:12px;color:var(--gold);opacity:0;pointer-events:none;font-style:normal}
+.f-books:hover .ic span{animation:hop 1.6s cubic-bezier(.3,1.5,.5,1) infinite}
+.f-books:hover .st{animation:starIn 1.6s ease-out infinite}
+.f-books .st:nth-of-type(1){--x:-26px}.f-books .st:nth-of-type(2){--x:4px;animation-delay:.2s!important}.f-books .st:nth-of-type(3){--x:28px;animation-delay:.4s!important}
+@keyframes hop{0%,100%{transform:none}25%{transform:translateY(-9px) rotate(-6deg)}45%{transform:translateY(0) scale(1.12,.9)}60%{transform:none}}
+@keyframes starIn{0%{opacity:0;transform:translate(var(--x),-26px) scale(.6) rotate(-40deg)}25%{opacity:1}55%{opacity:1;transform:translate(-6px,8px) scale(1) rotate(0)}70%,100%{opacity:0;transform:translate(-6px,12px) scale(.3)}}
+/* 📋 One-click clone: command types out, then "Copied" */
+.f-clip{padding-bottom:46px}
+.f-clip .typed{position:absolute;left:18px;bottom:16px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);white-space:nowrap;overflow:hidden;width:0;border-right:2px solid var(--green);opacity:0}
+.f-clip .copied{position:absolute;right:14px;top:14px;font:600 11px system-ui,sans-serif;font-style:normal;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:2px 9px;opacity:0;transform:scale(.6)}
+.f-clip:hover .ic span{animation:wiggle 2.6s ease-in-out infinite}
+.f-clip:hover .typed{animation:type 2.6s steps(20) infinite,caret .5s step-end infinite}
+.f-clip:hover .copied{animation:copied 2.6s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes type{0%{width:0;opacity:1}45%,100%{width:20ch;opacity:1}}
+@keyframes caret{50%{border-color:transparent}}
+@keyframes wiggle{0%,40%,100%{transform:none}46%{transform:rotate(-14deg) scale(1.15)}52%{transform:rotate(12deg) scale(1.15)}58%{transform:rotate(-6deg)}64%{transform:none}}
+@keyframes copied{0%,46%{opacity:0;transform:scale(.6)}54%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.card.noanim{animation:none}
+.card.sr{opacity:0;transform:perspective(800px) rotateX(16deg) translateY(28px) scale(.97);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.card.sr.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -202,10 +318,13 @@ body[data-screen=login] #login{display:flex}
       <button data-v="explore" id="navExplore" class="on">Explore</button>
       <button data-v="chat" id="navChat">AI Guide</button>
       <button data-v="saved" id="navSaved">Saved (<span id="cnt">0</span>)</button>
+      <button data-v="profile" id="navProfile">Profile</button>
       <button id="navLogin" class="login-nav" type="button" style="color:var(--accent);border:1px solid var(--accent);border-radius:9px;padding:7px 11px;margin-left:10px">Login</button>
       <button id="theme" aria-label="Toggle theme" title="Toggle theme">🌙</button>
     </div>
+    <div id="sprog" aria-hidden="true"></div>
   </nav>
+  <button id="totop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="22"/><circle class="val" cx="24" cy="24" r="22"/></svg><span>↑</span></button>
 
   <section class="hero" id="hero">
     <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -227,6 +346,7 @@ body[data-screen=login] #login{display:flex}
     <p class="hint">Press <kbd>/</kbd> to search</p>
   </section>
 
+
 <section id="chatpanel" style="display:none;max-width:760px;margin:28px auto 50px">
 <div style="text-align:center;margin-bottom:20px"><h1 style="font-size:clamp(25px,5vw,36px);margin:0 0 8px">Project <em style="font-style:normal;color:var(--accent)">AI Guide</em></h1><p style="color:var(--mute);margin:0">Describe your app. Get a plan first, then find the repositories you need.</p></div>
 <div id="chatmsgs" style="min-height:280px;max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:12px"><div class="rfmsg bot">Hi! What app or project do you want to build? Tell me your idea in simple words. I’ll help outline the main parts and what to build first, then you can go to Explore to search repositories.</div></div>
@@ -243,7 +363,8 @@ body[data-screen=login] #login{display:flex}
   <div id="landing">
     <section class="sec">
       <h2>How it works</h2>
-      <div class="steps">
+      <div class="steps" id="steps">
+        <div class="flowline" id="flowline" aria-hidden="true"><i></i><b></b></div>
         <div class="step"><b>1</b><h3>Describe your idea</h3><p>Type what you want to build, or tap one of the examples.</p></div>
         <div class="step"><b>2</b><h3>We break it into blocks</h3><p>RepoFlow works out what you need: frontend, backend, auth, database, deployment and more.</p></div>
         <div class="step"><b>3</b><h3>Pick your repos</h3><p>Open them on GitHub, copy the clone command, or save them into a collection.</p></div>
@@ -252,10 +373,10 @@ body[data-screen=login] #login{display:flex}
     <section class="sec">
       <h2>Built for builders</h2>
       <div class="feats">
-        <div class="feat"><div class="ic">🧭</div><h3>Idea analyzer</h3><p>Understands what kind of project you are building and picks the categories you need.</p></div>
-        <div class="feat"><div class="ic">⚡</div><h3>Live GitHub search</h3><p>Top repos for each category, fetched from GitHub's public API and sorted by stars.</p></div>
-        <div class="feat"><div class="ic">📚</div><h3>Collections</h3><p>Save repos, name your list and share it with a single link.</p></div>
-        <div class="feat"><div class="ic">📋</div><h3>One-click clone</h3><p>Copy the git clone command straight from any repo card.</p></div>
+        <div class="feat f-compass"><div class="ic"><span>🧭</span></div><h3>Idea analyzer</h3><p>Understands what kind of project you are building and picks the categories you need.</p></div>
+        <div class="feat f-bolt"><i class="flash" aria-hidden="true"></i><svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0 L52 34 L64 37 L40 70 L50 72 L30 100"/><path class="br" d="M52 34 L36 46 L40 58"/></svg><div class="ic"><span>⚡</span><b class="sp"></b><b class="sp"></b><b class="sp"></b><b class="sp"></b></div><h3>Live GitHub search</h3><p>Top repos for each category, fetched from GitHub's public API and sorted by stars.</p></div>
+        <div class="feat f-books"><div class="ic"><span>📚</span><b class="st">★</b><b class="st">★</b><b class="st">★</b></div><h3>Collections</h3><p>Save repos, name your list and share it with a single link.</p></div>
+        <div class="feat f-clip"><div class="ic"><span>📋</span></div><h3>One-click clone</h3><p>Copy the git clone command straight from any repo card.</p><code class="typed" aria-hidden="true">$ git clone repo.git</code><em class="copied" aria-hidden="true">✓ Copied</em></div>
       </div>
     </section>
   </div>
@@ -272,6 +393,7 @@ const month=d=>{try{return "Updated "+new Date(d).toLocaleDateString("en",{month
 const LC={TypeScript:"#3178c6",Python:"#3572a5",JavaScript:"#f1e05a",Go:"#00add8",Dart:"#00b4ab","C#":"#178600",PHP:"#4f5d95",Rust:"#dea584","C++":"#f34b7d",Java:"#b07219",Swift:"#f05138",Kotlin:"#a97bff"};
 const REPO_RE=/^[\w.-]+\/[\w.-]+$/;
 
+/* ---------- Catalog: categories with sample fallback picks ---------- */
 const f=(n,d,l,s)=>({n,d,l,s,sample:true});
 const CATS={
  frontend:{t:"Frontend",s:"UI and user experience",fb:[f("vercel/next.js","The React framework for production apps.","JavaScript",130000),f("shadcn-ui/ui","Beautifully designed, copy-paste components.","TypeScript",85000),f("tailwindlabs/tailwindcss","Utility-first CSS framework.","JavaScript",85000)]},
@@ -294,6 +416,7 @@ const CATS={
  audio:{t:"Audio & sound",s:"Sound effects, music and audio tools",fb:[f("godotengine/godot","Game engine with built-in audio tools.","C++",95000),f("pygame/pygame","Python game library with sound support.","Python",6000),f("jsfxr/jsfxr","Generate retro game sound effects.","JavaScript",2000)]}
 };
 
+/* ---------- Idea analyzer: keyword rules -> categories + GitHub queries ---------- */
 const TYPES=[
  {id:"chatbot",label:"AI chatbot / LLM app",keys:["chatbot","chat bot","ai","llm","gpt","assistant","rag","agent","chatgpt","openai"],cats:[["frontend","topic:nextjs"],["backend","topic:fastapi"],["ai","topic:llm"],["auth","topic:authentication"],["database","topic:vector-database"],["deploy","topic:deployment"]]},
  {id:"saas",label:"SaaS / web platform",keys:["saas","startup","subscription","dashboard","platform","crm","web app","webapp","website","web"],cats:[["frontend","topic:nextjs"],["backend","topic:nestjs"],["auth","topic:authentication"],["payments","topic:stripe"],["database","topic:orm"],["deploy","topic:deployment"]]},
@@ -315,6 +438,7 @@ function mergeCats(types){
  return out;
 }
 
+/* ---------- Live GitHub search (with cache + timeout) ---------- */
 const cache=new Map();
 async function liveCat(q){
  if(cache.has(q))return cache.get(q);
@@ -329,6 +453,7 @@ async function liveCat(q){
  }finally{clearTimeout(to)}
 }
 
+/* ---------- State ---------- */
 let view="home",current=null,results=null,reqId=0,shared=null;
 const F={lang:"All"};
 const seen=new Map();
@@ -341,6 +466,50 @@ try{
 function persist(){try{localStorage.setItem("rf-saved",JSON.stringify([...saved.values()]));localStorage.setItem("rf-listname",listName)}catch(e){}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2000)}
 
+/* ---------- User profile: projects (complete / incomplete) + activity history ---------- */
+let user=null;                 // {uid,email} when signed in with Firebase, null for guest
+const PT={tab:"projects",filter:"all"};
+const newProfile=()=>({since:Date.now(),projects:[],history:[]});
+let P=newProfile();
+const pkey=()=>"rf-profile:"+(user?user.uid:"guest");
+function loadProfile(){
+ try{const j=JSON.parse(localStorage.getItem(pkey())||"null");P=j&&Array.isArray(j.projects)?j:newProfile()}catch(e){P=newProfile()}
+ if(!Array.isArray(P.history))P.history=[];
+}
+function saveProfile(){try{localStorage.setItem(pkey(),JSON.stringify(P))}catch(e){}}
+function logH(type,text){P.history.unshift({t:Date.now(),type,text:String(text).slice(0,200)});P.history.length=Math.min(P.history.length,300);saveProfile()}
+const isDone=p=>p.tasks.length>0&&p.tasks.every(x=>x.done)||!!p.manualDone;
+function trackProject(text,cats,types){
+ const key=text.trim().toLowerCase();
+ let p=P.projects.find(x=>x.idea.trim().toLowerCase()===key);
+ if(p){p.updated=Date.now();P.projects.splice(P.projects.indexOf(p),1);P.projects.unshift(p)}
+ else{
+  p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),idea:text.slice(0,160),type:types.map(t=>t.label).join(" + "),
+     created:Date.now(),updated:Date.now(),manualDone:false,completedAt:0,
+     tasks:cats.map(([cid])=>({id:cid,t:CATS[cid].t,done:false}))};
+  P.projects.unshift(p);P.projects.length=Math.min(P.projects.length,100);
+ }
+ logH("search",text);
+}
+function addManualProject(name){
+ const tasks=["Plan the idea","Pick repos","Build core features","Test","Deploy"].map((t,i)=>({id:"m"+i,t,done:false}));
+ P.projects.unshift({id:Date.now().toString(36),idea:name.slice(0,160),type:"Custom project",created:Date.now(),updated:Date.now(),manualDone:false,completedAt:0,tasks});
+ logH("project","Created project “"+name+"”");
+}
+function setStatusChange(p,wasDone){
+ const now=isDone(p);
+ if(now&&!wasDone){p.completedAt=Date.now();logH("done","Completed “"+p.idea+"”");toast("Project completed 🎉")}
+ if(!now&&wasDone){p.completedAt=0;logH("reopen","Reopened “"+p.idea+"”")}
+ p.updated=Date.now();saveProfile();
+}
+const when=t=>new Date(t).toLocaleTimeString("en",{hour:"numeric",minute:"2-digit"});
+const dayLabel=t=>{const d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5);
+ if(d.toDateString()===n.toDateString())return "Today";if(d.toDateString()===y.toDateString())return "Yesterday";
+ return d.toLocaleDateString("en",{day:"numeric",month:"short",year:"numeric"})};
+const HIC={search:"🔎",save:"★",unsave:"☆",done:"✅",reopen:"↩",project:"📁",auth:"🔐",chat:"💬",clear:"🧹"};
+loadProfile();
+
+/* ---------- Rendering ---------- */
 function card(x){
  const on=saved.has(x.n),col=LC[x.l]||"#8b949e";
  return `<a class="card" href="https://github.com/${esc(x.n)}" target="_blank" rel="noopener">
@@ -351,15 +520,16 @@ function card(x){
 }
 function render(){
  $("cnt").textContent=saved.size;
- const nav=(view==="saved"||view==="shared")?"saved":view==="chat"?"chat":"explore";
+ const nav=(view==="saved"||view==="shared")?"saved":view==="chat"?"chat":view==="profile"?"profile":"explore";
  document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===nav));
  $("landing").style.display=view==="home"?"block":"none";
  $("chatpanel").style.display=view==="chat"?"block":"none";
  ["detected","banner","filters","head","out"].forEach(id=>$(id).style.display=nav==="chat"?"none":"");
- $("hero").style.display=(nav==="saved"||nav==="chat")?"none":"block";
+ $("hero").style.display=(nav==="saved"||nav==="chat"||nav==="profile")?"none":"block";
  $("detected").innerHTML="";$("banner").innerHTML="";$("filters").innerHTML="";
  if(view==="home"){$("head").textContent="";$("out").innerHTML="";return}
  if(view==="saved")return renderSaved();
+ if(view==="profile")return renderProfile();
  if(view==="shared")return renderShared();
  renderResults();
 }
@@ -386,17 +556,84 @@ function renderSaved(){
  if(!saved.size){$("out").innerHTML=`<div class="empty">Nothing saved yet. Tap ☆ on any repo.</div>`;return}
  $("out").innerHTML=`<div class="collhead"><input id="lname" value="${esc(listName)}" maxlength="40" aria-label="Collection name"><button class="btn pri" id="share" type="button">Share list</button><button class="btn" id="clear" type="button">Clear</button></div><div class="grid">${[...saved.values()].map(card).join("")}</div>`;
 }
+function projCard(p){
+ const done=isDone(p),n=p.tasks.filter(x=>x.done).length,pct=done?100:p.tasks.length?Math.round(n/p.tasks.length*100):0;
+ return `<div class="proj ${done?"done":""}">
+  <div class="proj-h"><div><h3>${esc(p.idea)}</h3><span class="mute">${esc(p.type)} · started ${esc(dayLabel(p.created))}</span></div>
+  <span class="status ${done?"done":"todo"}">${done?"✓ Complete":"● Incomplete"}</span></div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="ptasks">${p.tasks.map(x=>`<label class="${x.done?"ok":""}"><input type="checkbox" data-act="task" data-p="${esc(p.id)}" data-t="${esc(x.id)}" ${x.done?"checked":""}>${esc(x.t)}</label>`).join("")}</div>
+  <div class="pfoot">
+   <button class="btn ${done?"":"pri"}" type="button" data-act="toggle" data-p="${esc(p.id)}">${done?"Mark incomplete":"Mark complete"}</button>
+   ${p.type==="Custom project"?"":`<button class="btn" type="button" data-act="reopenSearch" data-p="${esc(p.id)}">Find repos again</button>`}
+   <button class="btn" type="button" data-act="delProj" data-p="${esc(p.id)}">Delete</button>
+   <span class="mute">${pct}% · ${done&&p.completedAt?"completed "+esc(dayLabel(p.completedAt)):"updated "+esc(dayLabel(p.updated))}</span>
+  </div></div>`;
+}
+function renderProfile(){
+ const doneN=P.projects.filter(isDone).length,todoN=P.projects.length-doneN;
+ const name=user?user.email:"Guest";
+ const searches=P.history.filter(h=>h.type==="search").length;
+ $("head").innerHTML="";
+ let body="";
+ if(PT.tab==="projects"){
+  const list=P.projects.filter(p=>PT.filter==="all"||(PT.filter==="done")===isDone(p));
+  body=`<div class="pills">${[["all","All ("+P.projects.length+")"],["todo","Incomplete ("+todoN+")"],["done","Complete ("+doneN+")"]].map(([k,l])=>`<button class="chip ${PT.filter===k?"on":""}" type="button" data-act="filter" data-f="${k}">${l}</button>`).join("")}</div>
+  <form class="addp" id="addProjForm"><input id="newProj" maxlength="160" placeholder="Add your own project, e.g. College attendance app"><button class="btn pri" type="submit">+ Add project</button></form>
+  ${list.length?list.map(projCard).join(""):`<div class="empty">${P.projects.length?"No projects in this list.":"No projects yet. Search for an idea on Explore and it will appear here as a project."}</div>`}`;
+ }else{
+  let last="";
+  body=P.history.length?`<div class="pills"><span class="mute">${P.history.length} activities</span><button class="btn" type="button" data-act="clearHist" style="margin-left:auto">Clear history</button></div><ul class="hist">${P.history.map(h=>{const d=dayLabel(h.t),lbl=d!==last?`</ul><div class="daylbl">${esc(d)}</div><ul class="hist">`:"";last=d;
+   return lbl+`<li><span class="hi">${HIC[h.type]||"•"}</span><span class="ht">${h.type==="search"?'Searched for <b>“'+esc(h.text)+'”</b>':esc(h.text)}</span><time>${esc(when(h.t))}</time></li>`}).join("")}</ul>`
+   :`<div class="empty">No activity yet. Your searches, saved repos and finished projects will show up here.</div>`;
+ }
+ $("out").innerHTML=`<div class="prof-top"><div class="avatar">${esc((name[0]||"G").toUpperCase())}</div>
+  <div class="prof-info"><h2>${esc(name)}</h2><span class="mute">${user?"Signed in":"Guest mode — sign in to keep a profile per account"} · member since ${esc(new Date(P.since).toLocaleDateString("en",{month:"short",year:"numeric"}))}</span></div>
+  <div class="prof-acts">${user?`<button class="btn" type="button" data-act="signout">Sign out</button>`:`<button class="btn pri" type="button" data-act="signin">Sign in</button>`}</div></div>
+  <div class="stats">
+   <button class="stat" type="button" data-act="statProj"><b>${P.projects.length}</b><span>Projects</span></button>
+   <button class="stat g" type="button" data-act="statDone"><b>${doneN}</b><span>Complete</span></button>
+   <button class="stat y" type="button" data-act="statTodo"><b>${todoN}</b><span>Incomplete</span></button>
+   <button class="stat" type="button" data-act="statSaved"><b>${saved.size}</b><span>Saved repos</span></button>
+   <button class="stat" type="button" data-act="statHist"><b>${searches}</b><span>Searches</span></button>
+  </div>
+  <div class="tabs"><button type="button" data-act="tab" data-tab="projects" class="${PT.tab==="projects"?"on":""}">My work</button><button type="button" data-act="tab" data-tab="history" class="${PT.tab==="history"?"on":""}">History</button></div>
+  ${body}
+  <p class="note">Profile data is stored in this browser${user?" for "+esc(user.email):""}.</p>`;
+}
+function profileAction(a,el){
+ const p=el.dataset.p?P.projects.find(x=>x.id===el.dataset.p):null;
+ switch(a){
+  case "tab":PT.tab=el.dataset.tab;break;
+  case "filter":PT.filter=el.dataset.f;break;
+  case "statProj":PT.tab="projects";PT.filter="all";break;
+  case "statDone":PT.tab="projects";PT.filter="done";break;
+  case "statTodo":PT.tab="projects";PT.filter="todo";break;
+  case "statHist":PT.tab="history";break;
+  case "statSaved":view="saved";render();return;
+  case "task":{if(!p)return;const w=isDone(p),t=p.tasks.find(x=>x.id===el.dataset.t);if(!t)return;t.done=el.checked;if(!t.done)p.manualDone=false;setStatusChange(p,w);break}
+  case "toggle":{if(!p)return;const w=isDone(p);if(w){p.manualDone=false;p.tasks.forEach(x=>x.done=false)}else{p.manualDone=true;p.tasks.forEach(x=>x.done=true)}setStatusChange(p,w);break}
+  case "reopenSearch":if(p){$("q").value=p.idea;analyze(p.idea);window.scrollTo({top:0,behavior:"smooth"})}return;
+  case "delProj":if(p&&confirm("Delete “"+p.idea+"”?")){P.projects.splice(P.projects.indexOf(p),1);saveProfile();toast("Project deleted")}break;
+  case "clearHist":if(confirm("Clear all history?")){P.history=[];saveProfile();toast("History cleared")}break;
+  case "signin":go("login");return;
+  case "signout":if(window.rfSignOut)window.rfSignOut();return;
+ }
+ renderProfile();
+}
 function renderShared(){
  $("head").innerHTML=`Shared list: <b>${esc(shared.name)}</b> · ${shared.items.length} repos`;
  $("out").innerHTML=`<div class="collhead"><button class="btn pri" id="saveall" type="button">Save all to my collection</button><button class="btn" id="back" type="button">Back to RepoFlow</button></div><div class="grid">${shared.items.map(card).join("")}</div>`;
 }
 
+/* ---------- Actions ---------- */
 async function analyze(text){
  const id=++reqId;
  view="results";F.lang="All";
  const d=detect(text);
  current={text,types:d.types,note:d.note};
  const cats=mergeCats(d.types);
+ trackProject(text,cats,d.types);
  results=null;
  $("hero").style.display="block";$("landing").style.display="none";
  $("detected").innerHTML="";$("banner").innerHTML="";$("filters").innerHTML="";
@@ -432,6 +669,7 @@ async function route(){
  render();
 }
 
+/* ---------- Events ---------- */
 $("chips").innerHTML=["AI chatbot","SaaS app","Mobile app","E-commerce store","2D game","Portfolio website"].map(k=>`<button class="chip" type="button" data-k="${k}">${k}</button>`).join("");
 $("chips").onclick=e=>{
  const c=e.target.closest(".chip");if(!c)return;
@@ -447,9 +685,17 @@ $("chatform").onsubmit=e=>{e.preventDefault();const v=$("chatinput").value.trim(
 $("toSearch").onclick=()=>{const msg=[...$("chatmsgs").querySelectorAll(".rfmsg.user")].map(x=>x.textContent).join(" ").trim();if(!msg){toast("Tell me your project idea in chat first");return}view="home";render();$("q").value=msg;analyze(msg);window.scrollTo({top:0,behavior:"smooth"})};
 
 $("navSaved").onclick=()=>{view="saved";render();window.scrollTo({top:0})};
+$("navProfile").onclick=()=>{view="profile";render();window.scrollTo({top:0})};
 $("filters").onchange=e=>{if(e.target.id==="lang"){F.lang=e.target.value;renderResults()}};
 $("out").oninput=e=>{if(e.target.id==="lname"){listName=e.target.value.slice(0,40);persist()}};
+$("out").addEventListener("submit",e=>{
+ if(e.target.id!=="addProjForm")return;e.preventDefault();
+ const v=$("newProj").value.trim();if(!v){toast("Type a project name");return}
+ addManualProject(v);saveProfile();PT.tab="projects";PT.filter="all";renderProfile();toast("Project added");
+});
 $("out").onclick=e=>{
+ const act=e.target.closest("[data-act]");
+ if(act&&view==="profile"){if(act.tagName!=="INPUT")e.preventDefault();profileAction(act.dataset.act,act);return}
  const cp=e.target.closest(".copy");
  if(cp){e.preventDefault();e.stopPropagation();
   const cmd="git clone https://github.com/"+cp.dataset.c+".git";
@@ -458,7 +704,7 @@ $("out").onclick=e=>{
  if(sv){e.preventDefault();e.stopPropagation();
   const n=sv.dataset.n,was=saved.has(n);
   if(was)saved.delete(n);else{const it=seen.get(n)||(shared&&shared.items.find(x=>x.n===n))||saved.get(n)||{n,d:"",s:null,l:"—"};const {sample,...rest}=it;saved.set(n,rest)}
-  persist();toast(was?"Removed from collection":"Saved to collection ★");
+  persist();logH(was?"unsave":"save",(was?"Removed ":"Saved ")+n);toast(was?"Removed from collection":"Saved to collection ★");
   if(view==="saved")renderSaved();else if(view==="results")renderResults();else if(view==="shared")renderShared();
   $("cnt").textContent=saved.size;return}
  const id=e.target.id;
@@ -476,12 +722,14 @@ document.addEventListener("keydown",e=>{
  if(e.key==="/"&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("hero").style.display="block";$("q").focus();$("q").select()}
 });
 
+/* ---------- Theme ---------- */
 function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme").textContent=t==="dark"?"🌙":"☀️";try{localStorage.setItem("rf-theme",t)}catch(e){}}
 let t0="dark";
 try{t0=localStorage.getItem("rf-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}
 setTheme(t0);
 $("theme").onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
 
+/* ---------- Screens: welcome -> login -> app ---------- */
 function go(s){
  document.body.setAttribute("data-screen",s);
  if(s==="app"){window.scrollTo(0,0);try{sessionStorage.setItem("rf-in","1")}catch(e){}}
@@ -508,7 +756,15 @@ window.rfAuth={
   updateLoginProtection,
   isSignupMode:()=>signupMode,
   go,
-  toast
+  toast,
+  setUser(u,fresh){
+    const prev=user?user.uid:null,next=u?u.uid:null;
+    if(prev===next&&!fresh)return;
+    user=u;
+    if(prev!==next)loadProfile();
+    if(fresh&&u)logH("auth","Signed in as "+u.email);
+    if(view==="profile")renderProfile();
+  }
 };
 
 (function(){
@@ -517,6 +773,7 @@ window.rfAuth={
  if(inApp||/^#list=/.test(location.hash))go("app");
 })();
 
+/* ---------- Animations: typing placeholder + scroll reveal ---------- */
 (function(){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const ideas=["an AI chatbot","a shopping website","a mobile app","a 2D game","my portfolio","a SaaS startup"];
@@ -616,10 +873,12 @@ render();route();
 
     try {
       if (isSignup) {
-        await createUserWithEmailAndPassword(auth, rawEmail, password);
+        const cred = await createUserWithEmailAndPassword(auth, rawEmail, password);
+        window.rfAuth.setUser({ uid: cred.user.uid, email: cred.user.email }, true);
         window.rfAuth.toast("Account created! Welcome to RepoFlow.");
       } else {
-        await signInWithEmailAndPassword(auth, rawEmail, password);
+        const cred = await signInWithEmailAndPassword(auth, rawEmail, password);
+        window.rfAuth.setUser({ uid: cred.user.uid, email: cred.user.email }, true);
         window.rfAuth.saveAttemptState(email, { attempts: 0, lockedUntil: 0 });
         window.rfAuth.toast("Signed in successfully!");
       }
@@ -657,19 +916,22 @@ render();route();
     }
   });
 
+  window.rfSignOut = async () => {
+    try {
+      await signOut(auth);
+      window.rfAuth.toast("Signed out");
+      window.rfAuth.go("login");
+    } catch (err) {
+      window.rfAuth.toast(friendlyError(err));
+    }
+  };
+
   onAuthStateChanged(auth, (user) => {
+    window.rfAuth.setUser(user ? { uid: user.uid, email: user.email || "user" } : null);
     if (user) {
       navLoginBtn.textContent = "Account";
       navLoginBtn.title = `Signed in as ${user.email || "user"}`;
-      navLoginBtn.onclick = async () => {
-        try {
-          await signOut(auth);
-          window.rfAuth.toast("Signed out");
-          window.rfAuth.go("login");
-        } catch (err) {
-          window.rfAuth.toast(friendlyError(err));
-        }
-      };
+      navLoginBtn.onclick = () => document.getElementById("navProfile").click();
     } else {
       navLoginBtn.textContent = "Login";
       navLoginBtn.title = "Sign in to RepoFlow";
@@ -677,8 +939,101 @@ render();route();
     }
   });
 </script>
+
+<script>
+/* ---------- Scroll & motion effects ---------- */
+(function(){
+ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const fine=matchMedia("(pointer: fine)").matches;
+ const $=id=>document.getElementById(id);
+ const bar=$("sprog"),top=$("totop"),ring=top.querySelector(".val"),C=138.2;
+ const steps=$("steps"),line=$("flowline"),fill=line.querySelector("i"),dot=line.querySelector("b");
+ const blobs=document.querySelector(".blobs"),floaters=document.querySelector(".floaters"),h1=document.querySelector(".hero h1");
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+ function update(){
+  const y=scrollY,max=document.documentElement.scrollHeight-innerHeight,p=max>0?clamp(y/max,0,1):0;
+  /* 1. top progress line + back-to-top ring */
+  bar.style.transform="scaleX("+p+")";
+  ring.style.strokeDashoffset=C*(1-p);
+  top.classList.toggle("show",y>420);
+  /* 2. hero parallax */
+  if(!RM&&y<1000){
+   const hero=document.getElementById("hero");
+   hero.style.setProperty("--py",y*.35+"px");
+   hero.style.setProperty("--fy",(-y*.18)+"px");
+   hero.style.setProperty("--fo",clamp(1-y/220,0,1));
+   h1.style.translate="0 "+y*.12+"px";
+  }
+  /* 3. git-branch flow line through "How it works" */
+  if(steps.offsetParent){
+   const bs=[...steps.querySelectorAll(".step b")],r0=steps.getBoundingClientRect(),rs=bs.map(b=>b.getBoundingClientRect());
+   const row=rs.length>1&&Math.abs(rs[0].top-rs[rs.length-1].top)<30;
+   const prog=RM?1:clamp((innerHeight*.82-r0.top)/(innerHeight*.45),0,1);
+   if(row){
+    const x1=rs[0].left+rs[0].width/2-r0.left,x2=rs[rs.length-1].left+rs[rs.length-1].width/2-r0.left;
+    line.style.display="";line.style.left=x1+"px";line.style.width=(x2-x1)+"px";line.style.top=(rs[0].top+rs[0].height/2-r0.top-1.5)+"px";
+    fill.style.transform="scaleX("+prog+")";dot.style.left=prog*100+"%";dot.style.opacity=prog>0&&prog<1?1:0;
+    bs.forEach((b,i)=>b.classList.toggle("lit",prog>=((rs[i].left+rs[i].width/2-r0.left-x1)/(x2-x1))-.001&&prog>0));
+   }else{
+    line.style.display="none";
+    bs.forEach((b,i)=>b.classList.toggle("lit",rs[i].top<innerHeight*.75));
+   }
+  }
+ }
+ let ticking=false;
+ const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;update()})}};
+ addEventListener("scroll",onScroll,{passive:true});
+ addEventListener("resize",onScroll);
+ setInterval(onScroll,700); /* keeps things right after view switches / screen changes */
+ top.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+ update();
+
+ /* 4. cursor spotlight on cards */
+ if(fine)document.addEventListener("pointermove",e=>{
+  const el=e.target.closest&&e.target.closest(".card,.feat,.step,.proj");if(!el)return;
+  const r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px");
+ },{passive:true});
+
+ /* 5. 3D tilt on feature cards */
+ if(fine&&!RM)document.querySelectorAll(".feat").forEach(el=>{
+  el.addEventListener("pointerenter",()=>{el.style.transitionDelay="0ms";el.style.transition="transform .12s ease-out"});
+  el.addEventListener("pointermove",e=>{
+   const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+   el.style.transform="perspective(700px) rotateX("+(-py*9)+"deg) rotateY("+(px*11)+"deg) translateY(-4px)";
+  });
+  el.addEventListener("pointerleave",()=>{el.style.transition="transform .5s cubic-bezier(.2,.7,.2,1)";el.style.transform=""});
+ });
+
+ /* 6. repo cards flip up into place as you scroll to them */
+ if(!RM&&"IntersectionObserver" in window){
+  const shown=new Set();
+  const io=new IntersectionObserver(es=>{
+   let k=0;
+   es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;io.unobserve(c);
+    c.style.transitionDelay=Math.min(k++,6)*70+"ms";c.classList.add("in");
+    setTimeout(()=>{c.classList.remove("sr","in");c.style.transitionDelay=""},1300);
+   });
+  },{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+  new MutationObserver(()=>{
+   document.querySelectorAll("#out .card:not(.noanim)").forEach(c=>{
+    c.classList.add("noanim");
+    const key=c.getAttribute("href");
+    if(shown.has(key))return;shown.add(key);
+    c.classList.add("sr");io.observe(c);
+   });
+  }).observe($("out"),{childList:true,subtree:true});
+ }
+
+ /* 7. profile numbers count up when the profile opens */
+ $("navProfile").addEventListener("click",()=>{
+  if(RM)return;
+  document.querySelectorAll(".stat b").forEach(b=>{
+   const n=+b.textContent;if(!n)return;const t0=performance.now();
+   (function f(t){const k=Math.min(1,(t-t0)/800);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0);
+  });
+ });
+})();
+</script>
 </body>
 </html>
-```[cite: 8]
-
-Commit करून Vercel वर **Ready** झाल्यावर लाईव्ह साइटवर काय होतंय ते सांग!
